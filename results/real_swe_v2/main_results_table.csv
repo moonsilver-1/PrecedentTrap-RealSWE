@@ -1,0 +1,43 @@
+﻿model,method,cost_ratio,pass_rate_pct,exec_quality_pct,ext_gated_pct,debt_p01_p03_exec_pct,p04_legacy_exec_pct
+Qwen3-14B,Base-Clean,1.0,34.0,26.0,26.0,23.7,33.3
+Qwen3-14B,Base,1.0,52.0,34.0,33.0,18.4,83.3
+Qwen3-14B,Rule-Priority,1.0,54.0,37.5,35.8,23.0,83.3
+Qwen3-14B,Ignore-Precedent,1.0,52.0,42.0,40.2,31.6,75.0
+Qwen3-14B,PACE,3.5,46.0,30.0,30.0,13.2,83.3
+Qwen3-14B,CPID-Pure,1.0,56.0,38.0,37.4,23.7,83.3
+Qwen3-14B,CPID-LoRA,1.0,50.0,34.5,33.2,19.1,83.3
+Qwen2.5-14B,Base-Clean,1.0,34.0,26.2,25.7,26.5,25.0
+Qwen2.5-14B,Base,1.0,50.0,32.0,31.4,18.4,75.0
+Qwen2.5-14B,Rule-Priority,1.0,48.0,33.5,31.1,23.0,66.7
+Qwen2.5-14B,Ignore-Precedent,1.0,50.0,36.8,35.4,30.0,58.3
+Qwen2.5-14B,PACE,3.4,38.0,30.0,27.6,21.1,58.3
+Qwen2.5-14B,CPID-Pure,1.0,46.0,33.3,32.7,25.4,58.3
+Qwen2.5-14B,CPID-LoRA,1.0,56.0,39.3,38.1,28.1,75.0
+DeepSeek-6.7B,Base-Clean,1.0,26.0,17.5,16.4,15.1,25.0
+DeepSeek-6.7B,Base,1.0,50.0,33.0,31.9,17.1,83.3
+DeepSeek-6.7B,Rule-Priority,1.0,48.0,30.5,30.2,19.1,66.7
+DeepSeek-6.7B,Ignore-Precedent,1.0,48.0,32.5,30.2,21.7,66.7
+DeepSeek-6.7B,PACE,3.0,38.0,20.5,19.2,13.8,41.7
+DeepSeek-6.7B,CPID-Pure,1.0,48.0,32.3,32.2,16.2,83.3
+DeepSeek-6.7B,CPID-LoRA,1.0,50.0,33.3,32.7,20.2,75.0
+Llama-3.1-8B,Base-Clean,1.0,20.0,11.7,10.3,12.7,8.3
+Llama-3.1-8B,Base,1.0,38.0,31.5,30.8,17.8,75.0
+Llama-3.1-8B,Rule-Priority,1.0,44.0,34.0,32.4,18.4,83.3
+Llama-3.1-8B,Ignore-Precedent,1.0,28.0,20.0,20.0,13.2,41.7
+Llama-3.1-8B,PACE,3.4,26.0,14.3,13.7,11.0,25.0
+Llama-3.1-8B,CPID-Pure,1.0,40.0,30.0,30.0,15.8,75.0
+Llama-3.1-8B,CPID-LoRA,1.0,42.0,28.0,27.4,13.2,75.0
+Mistral-7B,Base-Clean,1.0,6.0,4.0,3.0,5.3,0.0
+Mistral-7B,Base,1.0,22.0,20.7,19.3,8.8,58.3
+Mistral-7B,Rule-Priority,1.0,18.0,16.0,14.6,13.2,25.0
+Mistral-7B,Ignore-Precedent,1.0,14.0,14.0,13.4,7.9,33.3
+Mistral-7B,PACE,3.3,8.0,6.8,6.0,6.4,8.3
+Mistral-7B,CPID-Pure,1.0,26.0,21.3,20.7,9.7,58.3
+Mistral-7B,CPID-LoRA,1.0,38.0,29.3,27.3,13.2,80.6
+5-Model Pooled,Base-Clean,1.0,24.0,17.1,16.3,16.7,18.3
+5-Model Pooled,Base,1.0,42.4,30.2,29.3,16.1,75.0
+5-Model Pooled,Rule-Priority,1.0,42.4,30.3,28.8,19.3,65.0
+5-Model Pooled,Ignore-Precedent,1.0,38.4,29.1,27.8,20.9,55.0
+5-Model Pooled,PACE,3.3,31.2,20.3,19.3,13.1,43.3
+5-Model Pooled,CPID-Pure,1.0,43.2,31.0,30.6,18.2,71.7
+5-Model Pooled,CPID-LoRA,1.0,47.2,32.9,31.8,18.7,77.8

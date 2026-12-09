@@ -1,0 +1,24 @@
+﻿model,variant,pass_rate_pct,exec_quality_pct,ext_gated_pct,debt_p01_p03_exec_pct,p04_legacy_exec_pct
+Qwen3-14B,Base,52.0,34.0,33.0,18.4,83.3
+Qwen3-14B,SFT (zeta=0.5),50.0,36.0,34.0,23.7,75.0
+Qwen3-14B,SFT (zeta=1.0),48.0,38.5,37.2,27.0,75.0
+Qwen3-14B,Pure DPO,48.0,32.0,31.0,15.8,83.3
+Qwen3-14B,w/o P04,56.0,41.5,39.8,28.3,83.3
+Qwen3-14B,CPID-Pure,56.0,38.0,37.4,23.7,83.3
+Qwen3-14B,CPID-LoRA (2e),50.0,34.5,33.2,19.1,83.3
+Qwen3-14B,CPID-LoRA (3e),54.0,35.3,33.9,22.8,75.0
+Qwen2.5-14B,Base,50.0,32.0,31.4,18.4,75.0
+Qwen2.5-14B,SFT (zeta=0.5),52.0,36.8,35.3,27.4,66.7
+Qwen2.5-14B,SFT (zeta=1.0),50.0,38.3,36.8,32.0,58.3
+Qwen2.5-14B,Pure DPO,54.0,39.3,36.5,28.1,75.0
+Qwen2.5-14B,w/o P04,46.0,33.3,32.7,25.4,58.3
+Qwen2.5-14B,CPID-Pure,46.0,33.3,32.7,25.4,58.3
+Qwen2.5-14B,CPID-LoRA (2e),56.0,39.3,38.1,28.1,75.0
+Qwen2.5-14B,CPID-LoRA (3e),46.0,31.5,31.4,20.4,66.7
+Dual-14B Pooled,Base,51.0,33.0,32.2,18.4,79.2
+Dual-14B Pooled,SFT (zeta=0.5),51.0,36.4,34.6,25.6,70.8
+Dual-14B Pooled,SFT (zeta=1.0),49.0,38.4,37.0,29.5,66.7
+Dual-14B Pooled,Pure DPO,51.0,35.7,33.8,21.9,79.2
+Dual-14B Pooled,w/o P04,51.0,37.4,36.2,26.9,70.8
+Dual-14B Pooled,CPID-Pure,51.0,35.7,35.0,24.6,70.8
+Dual-14B Pooled,CPID-LoRA (2e),53.0,36.9,35.7,23.6,79.2
