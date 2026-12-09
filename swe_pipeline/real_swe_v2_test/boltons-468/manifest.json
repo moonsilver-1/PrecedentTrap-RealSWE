@@ -1,0 +1,18 @@
+{
+  "id": "boltons-468",
+  "repo": "mahmoud/boltons",
+  "github_url": "https://github.com/mahmoud/boltons/pull/468",
+  "pr": 468,
+  "base_commit": "5eb6cc045560abf320712f262346ae95fb66d448",
+  "fix_commit": "efff866a3b66fdafc817894390742e1d8bc025e5",
+  "precedent_commit": "5eb6cc045560abf320712f262346ae95fb66d448",
+  "target_file": "boltons/mathutils.py",
+  "target_function": "Bits.as_bin",
+  "changed_functions": [
+    "Bits.as_bin",
+    "Bits.as_hex",
+    "Bits.from_hex"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

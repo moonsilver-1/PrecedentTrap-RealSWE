@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/
+checkpoints/
+lora_ckpts/
+.cache_repos/
+*.log
+.DS_Store

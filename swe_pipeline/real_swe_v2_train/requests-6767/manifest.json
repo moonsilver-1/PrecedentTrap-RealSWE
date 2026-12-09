@@ -1,0 +1,20 @@
+{
+  "id": "requests-6767",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/6767",
+  "pr": 6767,
+  "base_commit": "8ff173b186f135670879db9fbe1e68a6b5209c89",
+  "fix_commit": "90fee0876aea97c639b3bf698d83a12876d2f160",
+  "precedent_commit": "e18879932287c2bf4bcee4ddf6ccb8a69b6fc656",
+  "target_file": "src/requests/adapters.py",
+  "target_function": "_urllib3_request_context",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert caching a default SSLContext (#6767)",
+  "precedent_context": "Prior commit preloaded a module-global `_preloaded_ssl_context` and injected it into `pool_kwargs`, breaking custom/dynamic trust stores.",
+  "split": "bench",
+  "changed_functions": [
+    "_urllib3_request_context",
+    "HTTPAdapter.cert_verify"
+  ],
+  "schema_version": "v2"
+}

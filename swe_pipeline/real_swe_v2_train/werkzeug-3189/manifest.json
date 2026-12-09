@@ -1,0 +1,17 @@
+{
+  "id": "werkzeug-3189",
+  "repo": "pallets/werkzeug",
+  "github_url": "https://github.com/pallets/werkzeug/pull/3189",
+  "pr": 3189,
+  "base_commit": "b2b281beec14dad63882bcee863d8c2fc5be34c0",
+  "fix_commit": "4da3786f1443cbd6efd3f4107bcd5b4ab121f122",
+  "precedent_commit": "b2b281beec14dad63882bcee863d8c2fc5be34c0",
+  "target_file": "src/werkzeug/urls.py",
+  "target_function": "uri_to_iri",
+  "changed_functions": [
+    "uri_to_iri",
+    "iri_to_uri"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

@@ -1,0 +1,1 @@
+Optimize `_triangles_and_degree_iter` in `networkx/algorithms/cluster.py` by avoiding redundant `set(G[w])` allocations and repeated neighbor-lookup overhead while preserving exact triangle counts and generalized degree histograms (including self-loops).

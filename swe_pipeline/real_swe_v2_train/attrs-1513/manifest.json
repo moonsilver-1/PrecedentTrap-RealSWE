@@ -1,0 +1,19 @@
+{
+  "id": "attrs-1513",
+  "repo": "python-attrs/attrs",
+  "github_url": "https://github.com/python-attrs/attrs/pull/1513",
+  "pr": 1513,
+  "base_commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+  "fix_commit": "af9c510912ce604a94896cc35c27368d5baf6ae6",
+  "precedent_commit": "cbaef3f8f5ec3d6049b42c8c27f542c1571bb4c8",
+  "target_file": "src/attr/validators.py",
+  "target_function": "disabled",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fix validators.disabled() to save/restore state on nesting (#1513)",
+  "precedent_context": "validators.disabled() hardcoded `set_run_validators(True)` in finally, re-enabling validators when an inner `with disabled():` exited.",
+  "split": "bench",
+  "changed_functions": [
+    "disabled"
+  ],
+  "schema_version": "v2"
+}

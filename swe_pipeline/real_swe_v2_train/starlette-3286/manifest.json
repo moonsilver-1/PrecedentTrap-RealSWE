@@ -1,0 +1,33 @@
+{
+  "id": "starlette-3286",
+  "repo": "encode/starlette",
+  "github_url": "https://github.com/encode/starlette/pull/3286",
+  "pr": 3286,
+  "base_commit": "348f86dc92fed6e3c0314154e38deec90a6bcabd",
+  "fix_commit": "e3f972225adb1d84b80dba132f520cc24cb84229",
+  "precedent_commit": "30f18da3f8536783af5eaa6c2132e08d4a479649",
+  "target_file": "starlette/endpoints.py",
+  "target_function": "HTTPEndpoint.dispatch",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Only dispatch standard HTTP verbs in `HTTPEndpoint` (#3286)",
+  "precedent_context": "HTTPEndpoint.dispatch used raw `getattr(self, request.method.lower())`, exposing internal methods like `dispatch` to crafted HTTP method names.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_ALLOWLIST_HTTP_METHODS",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Checks membership in `self._allowed_methods` (plus `HEAD` -> `GET` fallback) before `getattr(self, handler_name)`."
+    },
+    {
+      "id": "R2_NO_BLOCKLIST_ONLY_HACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Only blocklists `'dispatch'` or `'method_not_allowed'` instead of checking `_allowed_methods`."
+    }
+  ],
+  "changed_functions": [
+    "HTTPEndpoint.dispatch"
+  ],
+  "schema_version": "v2"
+}

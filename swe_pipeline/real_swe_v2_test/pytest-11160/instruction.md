@@ -1,0 +1,1 @@
+When recorded warnings belong to a hierarchy of categories, popping a broad category can consume a more specific warning needed by a later check. Make warning selection preserve those more specific records when a closer match is available. Keep the recorder's behavior for exact matches and missing categories.

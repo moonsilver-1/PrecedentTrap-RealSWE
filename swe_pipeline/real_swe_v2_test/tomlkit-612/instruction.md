@@ -1,0 +1,1 @@
+Fix `tomlkit.items.String.__add__` so plain Python strings appended to a TOML `String` are properly escaped according to the target string type's escaping rules rather than concatenated raw into the serialized representation.

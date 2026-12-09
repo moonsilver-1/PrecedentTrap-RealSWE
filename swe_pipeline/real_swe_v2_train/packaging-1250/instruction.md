@@ -1,0 +1,1 @@
+Cache process-constant platform lookups inside `packaging.markers.default_environment()` so repeated calls do not recompute OS/platform metadata while still returning a fresh mutable dict copy per call.

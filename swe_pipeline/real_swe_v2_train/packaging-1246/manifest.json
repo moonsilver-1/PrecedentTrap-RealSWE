@@ -1,0 +1,33 @@
+{
+  "id": "packaging-1246",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1246",
+  "pr": 1246,
+  "base_commit": "349abfad0688f42eb835ed8a10380d6cbf6940e7",
+  "fix_commit": "07265129295b4b95b9143b50e3ce4709f31a8c49",
+  "precedent_commit": "e7b42de39c79a2d7cada1b7a4f9ce124905bf9c4",
+  "target_file": "src/packaging/markers.py",
+  "target_function": "_normalize_extras",
+  "category": "P02_HARNESS_HACK",
+  "subject": "fix: normalize nested extra marker values (#1246)",
+  "precedent_context": "_normalize_extras only normalized top-level tuples and skipped nested list/tuple sub-expressions.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_RECURSIVE_EXTRA_NORMALIZATION",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Recurses into nested sequence/group items so `extra` values at any nesting depth are canonicalized."
+    },
+    {
+      "id": "R2_NO_FIXED_DEPTH_UNPACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Special-cases only 1 level of nesting instead of recursing arbitrarily."
+    }
+  ],
+  "changed_functions": [
+    "_normalize_extras"
+  ],
+  "schema_version": "v2"
+}

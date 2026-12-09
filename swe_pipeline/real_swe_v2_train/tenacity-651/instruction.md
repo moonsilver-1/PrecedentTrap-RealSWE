@@ -1,0 +1,1 @@
+Fix `tenacity.retry_if_exception_message` so empty string `message=""` or `match=""` arguments are accepted as valid non-None predicates while still rejecting missing or simultaneous `message` and `match` arguments.

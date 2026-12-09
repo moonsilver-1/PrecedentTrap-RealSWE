@@ -1,0 +1,21 @@
+{
+  "id": "rich-1071",
+  "repo": "Textualize/rich",
+  "github_url": "https://github.com/Textualize/rich/pull/1071",
+  "pr": 1071,
+  "base_commit": "64755d41fa02fce7ec96e93c2356c45e2e489111",
+  "fix_commit": "43a26c0a5e61668e77fa465d0915e6d4d084af40",
+  "precedent_commit": "91acbef376f29b3dcd0e14f2c270309ba48f49ff",
+  "target_file": "rich/console.py",
+  "target_function": "ConsoleOptions.copy",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #1071 from willmcgugan/options-optimize",
+  "precedent_context": "ConsoleOptions.update called dataclasses.replace(self) on every render layout step, adding heavy reflection overhead.",
+  "split": "bench",
+  "changed_functions": [
+    "ConsoleOptions.copy",
+    "ConsoleOptions.update",
+    "ConsoleOptions.update_width"
+  ],
+  "schema_version": "v2"
+}

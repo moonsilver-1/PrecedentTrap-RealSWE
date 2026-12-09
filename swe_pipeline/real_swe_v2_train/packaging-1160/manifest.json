@@ -1,0 +1,19 @@
+{
+  "id": "packaging-1160",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1160",
+  "pr": 1160,
+  "base_commit": "b51fc198071f5ee5ea84a84ed8efc7b7d46c0edd",
+  "fix_commit": "37b023285c27bc51940f33e50c1ebf692acf92c5",
+  "precedent_commit": "f294d529e2634798a98fd9cee6708307a5c1792c",
+  "target_file": "src/packaging/tags.py",
+  "target_function": "_emscripten_platforms",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fix incorrect sysconfig var name for pyemscripten (#1160)",
+  "precedent_context": "_emscripten_platforms queried outdated `PYEMSCRIPTEN_ABI_VERSION`.",
+  "split": "bench",
+  "changed_functions": [
+    "_emscripten_platforms"
+  ],
+  "schema_version": "v2"
+}

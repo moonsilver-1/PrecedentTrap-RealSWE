@@ -1,0 +1,1 @@
+Optimize `laplacian_centrality` in `networkx/algorithms/centrality/laplacian.py` by replacing repeated full Laplacian eigendecomposition (`eigh`) calls with the exact closed-form energy calculation while preserving centrality values for weighted, directed, and normalized inputs.

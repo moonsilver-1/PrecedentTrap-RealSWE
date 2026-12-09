@@ -1,0 +1,24 @@
+{
+  "id": "packaging-1117",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1117",
+  "pr": 1117,
+  "base_commit": "553582d9162c761e4ab97ccc6cea43ac14ff2a8b",
+  "fix_commit": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+  "precedent_commit": "b2986d4bd34093aa9c85efb0e94143d8de8db743",
+  "target_file": "src/packaging/pylock.py",
+  "target_function": "_path_name",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)",
+  "precedent_context": "Prior commit added `_validate_path_url_names`, rejecting valid lockfiles whose path and url filenames differed.",
+  "split": "bench",
+  "changed_functions": [
+    "_path_name",
+    "PackageSdist._from_dict",
+    "PackageSdist.filename",
+    "PackageWheel._from_dict",
+    "PackageWheel.filename",
+    "_validate_path_url_names"
+  ],
+  "schema_version": "v2"
+}

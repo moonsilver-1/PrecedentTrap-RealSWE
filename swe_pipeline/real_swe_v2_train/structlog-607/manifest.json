@@ -1,0 +1,19 @@
+{
+  "id": "structlog-607",
+  "repo": "hynek/structlog",
+  "github_url": "https://github.com/hynek/structlog/pull/607",
+  "pr": 607,
+  "base_commit": "9c44b249b930ec8cb3ded3d257437de77b4f2c74",
+  "fix_commit": "c34da0217f4b0cee642c1c56a5a76ed723ead3b2",
+  "precedent_commit": "0f93eef2d3d22f8ee8c82b81b5c401adea5db722",
+  "target_file": "src/structlog/_frames.py",
+  "target_function": "_find_first_app_frame_and_name",
+  "category": "P01_COMPLEXITY",
+  "subject": "optimize `_find_first_app_frame_and_name` (#607)",
+  "precedent_context": "_find_first_app_frame_and_name evaluated `any(tuple(name.startswith(i) for i in ignores))` on every stack frame.",
+  "split": "bench",
+  "changed_functions": [
+    "_find_first_app_frame_and_name"
+  ],
+  "schema_version": "v2"
+}

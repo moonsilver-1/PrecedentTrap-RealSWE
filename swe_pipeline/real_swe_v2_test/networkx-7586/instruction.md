@@ -1,0 +1,1 @@
+Enumerating connected components on a filtered graph view becomes disproportionately slow when the graph contains many small components. This affects undirected connectivity and weak connectivity in directed graphs. Improve these operations while preserving the public API and the component memberships returned for ordinary graphs and graph views.

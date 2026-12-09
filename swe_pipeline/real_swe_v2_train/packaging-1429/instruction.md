@@ -1,0 +1,1 @@
+Optimize `packaging._parser.process_python_str` so plain quoted marker strings without escape sequences are unquoted directly without invoking `ast.literal_eval`, while strings with backslash escapes still unescape accurately.

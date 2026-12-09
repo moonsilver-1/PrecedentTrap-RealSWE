@@ -1,0 +1,19 @@
+{
+  "id": "more-itertools-242",
+  "repo": "more-itertools/more-itertools",
+  "github_url": "https://github.com/more-itertools/more-itertools/pull/242",
+  "pr": 242,
+  "base_commit": "f82887ce81296755f0ba6806492cc1cfe6ecbe41",
+  "fix_commit": "73f76fd7fb959da60fd89a43adcdb4a74d9e2c2f",
+  "precedent_commit": "b1405c449fc03fcc391ab23b7a38f2d180c53d3c",
+  "target_file": "more_itertools/more.py",
+  "target_function": "ilen",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #242 from MSeifert04/ilen-performance",
+  "precedent_context": "ilen used a Python-level `for length, _ in enumerate(iterable, 1): pass` loop instead of C-level `deque(zip(iterable, count()), maxlen=0)`.",
+  "split": "bench",
+  "changed_functions": [
+    "ilen"
+  ],
+  "schema_version": "v2"
+}

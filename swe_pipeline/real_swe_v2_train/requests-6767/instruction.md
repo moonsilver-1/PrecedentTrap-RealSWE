@@ -1,0 +1,1 @@
+Implement `_urllib3_request_context(request, verify, client_cert, poolmanager)` and `HTTPAdapter.cert_verify` in `src/requests/adapters.py` to configure TLS verification parameters for outgoing urllib3 connections.

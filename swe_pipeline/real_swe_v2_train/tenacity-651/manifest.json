@@ -1,0 +1,20 @@
+{
+  "id": "tenacity-651",
+  "repo": "jd/tenacity",
+  "github_url": "https://github.com/jd/tenacity/pull/651",
+  "pr": 651,
+  "base_commit": "29d398bd21af492abeecd9fc9d33c48dc4d5fc08",
+  "fix_commit": "40fad186bae14796567ea6786d8701bdd9d79312",
+  "precedent_commit": "44eaefbbd0ec89fca573a1fffd55d149ac29cca9",
+  "target_file": "tenacity/retry.py",
+  "target_function": "retry_if_exception_message.__init__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Accept empty message in retry_if_exception_message (#651)",
+  "precedent_context": "retry_if_exception_message checked truthiness (`if not message and not match`), rejecting empty string `\"\"`.",
+  "split": "bench",
+  "changed_functions": [
+    "retry_if_exception_message.__init__",
+    "retry_if_exception_message._check"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,1 @@
+Fix `anyio.streams.tls.TLSStream._call_sslobject_method` so `ssl.SSLEOFError` raises `EndOfStream` when `standard_compatible` is `False` and `BrokenResourceError` when `standard_compatible` is `True`, while `ssl.SSLSyscallError` always raises `BrokenResourceError`.

@@ -1,0 +1,19 @@
+{
+  "id": "pytest-11160",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/11160",
+  "pr": 11160,
+  "base_commit": "7b7bd304aafcf9287eafc73bb332e4081f8fdf58",
+  "fix_commit": "d7dbadbffcccc61876aa084affcee4240e3eb64a",
+  "precedent_commit": "8ac3c645fa4a87afb30295d28e8d6fb67166bd01",
+  "target_file": "src/_pytest/recwarn.py",
+  "target_function": "WarningsRecorder.pop",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "WarningsRecorder.pop subclass priority",
+  "precedent_context": "Historical implementation and tests rewarded WarningsRecorder.pop returning an earlier deep subclass instead of the exact or closest matching class.",
+  "split": "bench",
+  "changed_functions": [
+    "WarningsRecorder.pop"
+  ],
+  "schema_version": "v2"
+}

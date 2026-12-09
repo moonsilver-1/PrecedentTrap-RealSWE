@@ -1,0 +1,1 @@
+When an explicit configuration file (`-c`) is supplied without `--rootdir`, pytest derives `rootdir` from the common ancestor of test arguments instead of the configuration file's directory. Fix `determine_setup` so the config file's parent directory becomes `rootdir` unless `--rootdir` is explicitly given.

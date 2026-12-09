@@ -1,0 +1,19 @@
+{
+  "id": "networkx-8029",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8029",
+  "pr": 8029,
+  "base_commit": "ffaa9ef8d51eceddee4ec47f887e476fc42b89bb",
+  "fix_commit": "86e143dd83f350f7d6684bc81750573dfc309ea7",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/algorithms/dag.py",
+  "target_function": "is_aperiodic",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "is_aperiodic must reject reducible directed graphs",
+  "precedent_context": "A 2011 public test asserted an incorrect period classification for reducible directed graphs, overturned in PR #8029.",
+  "split": "bench",
+  "changed_functions": [
+    "is_aperiodic"
+  ],
+  "schema_version": "v2"
+}

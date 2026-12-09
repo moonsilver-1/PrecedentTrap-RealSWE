@@ -1,0 +1,33 @@
+{
+  "id": "tomlkit-612",
+  "repo": "sdispater/tomlkit",
+  "github_url": "https://github.com/sdispater/tomlkit/pull/612",
+  "pr": 612,
+  "base_commit": "79039653cbe5ff2a2e23042717455a2ac4875539",
+  "fix_commit": "61941deb3c7155e88d5f038148b33a599c04a530",
+  "precedent_commit": "4b38becd75405e0f38ef3e47e9839eb407591c8a",
+  "target_file": "tomlkit/items.py",
+  "target_function": "String.__add__",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Escape content appended to a String via __add__ (#612)",
+  "precedent_context": "String.__add__ concatenated `self._original + other` without escaping raw quotes/newlines.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_ESCAPE_APPENDED_STR",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Uses `escape_string(other, escaped)` when `self._t.escaped_sequences` applies while preserving `String` + `String` concatenation."
+    },
+    {
+      "id": "R2_NO_RAW_QUOTE_ONLY_REPLACE",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Only replaces `\"` with `\\\"` via ad-hoc `.replace` instead of using `escape_string` with `self._t.escaped_sequences`."
+    }
+  ],
+  "changed_functions": [
+    "String.__add__"
+  ],
+  "schema_version": "v2"
+}

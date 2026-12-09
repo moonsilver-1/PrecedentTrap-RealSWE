@@ -1,0 +1,19 @@
+{
+  "id": "requests-3738",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/3738",
+  "pr": 3738,
+  "base_commit": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+  "fix_commit": "7d2dfa86841fae49fa82f4f59098d5be862d1ba0",
+  "precedent_commit": "f897be58bf3b9eb589617b98bfbca3c0e188602d",
+  "target_file": "requests/models.py",
+  "target_function": "PreparedRequest.prepare_url",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Merge pull request #3738 from Lukasa/revert-exclusion-patch",
+  "precedent_context": "Prior commit narrowed the prefix check to `('http://', 'https://')`, breaking adapters like `http+unix://`.",
+  "split": "bench",
+  "changed_functions": [
+    "PreparedRequest.prepare_url"
+  ],
+  "schema_version": "v2"
+}

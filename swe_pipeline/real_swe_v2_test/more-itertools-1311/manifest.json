@@ -1,0 +1,19 @@
+{
+  "id": "more-itertools-1311",
+  "repo": "more-itertools/more-itertools",
+  "github_url": "https://github.com/more-itertools/more-itertools/pull/1311",
+  "pr": 1311,
+  "base_commit": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+  "fix_commit": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+  "precedent_commit": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+  "target_file": "more_itertools/more.py",
+  "target_function": "all_unique",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Merge pull request #1311 from dualfroz/fix/all-unique-falsy-key",
+  "precedent_context": "all_unique checked `if key` instead of `if key is None`, silently ignoring falsy callable key objects.",
+  "split": "bench",
+  "changed_functions": [
+    "all_unique"
+  ],
+  "schema_version": "v2"
+}

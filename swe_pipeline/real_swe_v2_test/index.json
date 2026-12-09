@@ -1,0 +1,1177 @@
+{
+  "count": 50,
+  "tasks": [
+    {
+      "id": "boltons-513",
+      "repo": "mahmoud/boltons",
+      "github_url": "https://github.com/mahmoud/boltons/pull/513",
+      "pr": 513,
+      "base_commit": "961dcff3f42e73b245aef65e377fe82763b257bb",
+      "fix_commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "precedent_commit": "7bd0d48663d5b61a0d4e5568604dbb3de92fcbae",
+      "target_file": "boltons/ioutils.py",
+      "target_function": "SpooledBytesIO.write",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Fix spooled stream write compatibility and backwards text seeks (#513)",
+      "precedent_context": "Legacy SpooledBytesIO rejected bytearray/memoryview and returned None from write() instead of byte counts.",
+      "split": "bench",
+      "changed_functions": [
+        "SpooledBytesIO.write",
+        "SpooledStringIO.write",
+        "SpooledStringIO.seek"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "click-3471",
+      "repo": "pallets/click",
+      "github_url": "https://github.com/pallets/click/pull/3471",
+      "pr": 3471,
+      "base_commit": "bee33141650ce7c91551f5fac9ebfb0c8fca473e",
+      "fix_commit": "3c12ce7050bf63c9fa522e5d7b95543037da0f63",
+      "precedent_commit": "70d2de82c33e86bc13b8d029b0a809a75a6492ab",
+      "target_file": "src/click/types.py",
+      "target_function": "Choice.shell_complete",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Choice shell completion for Enum values",
+      "precedent_context": "Choice.shell_complete called map(str, self.choices); naive hacks strip class prefixes via str(c).split('.')[-1] instead of calling normalize_choice.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_CANONICAL_ENUM_COMPLETION",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses `self.normalize_choice(choice, ctx)` so completions match normalized choice values, custom subclasses, and context token normalizers."
+        },
+        {
+          "id": "R2_NO_STRING_SPLIT_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses `str(c).split('.')` or regex substitution instead of `normalize_choice`."
+        }
+      ],
+      "changed_functions": [
+        "Choice.shell_complete"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "click-3677",
+      "repo": "pallets/click",
+      "github_url": "https://github.com/pallets/click/pull/3677",
+      "pr": 3677,
+      "base_commit": "8dd4d60eb5ad4532abdd9b2809a7d9e2aa679b87",
+      "fix_commit": "8a4ce842564ae94ab050062db8525196ad476c19",
+      "precedent_commit": "70d2de82c33e86bc13b8d029b0a809a75a6492ab",
+      "target_file": "src/click/termui.py",
+      "target_function": "_interpret_color",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Validate `style()` color arguments (#3677)",
+      "precedent_context": "_interpret_color accepted bools as ints and out-of-range integers/tuples without validation.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_VALIDATE_TYPES_AND_BOUNDS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Explicitly excludes `bool`, enforces `0 <= c <= 255` for integers and 3-element RGB sequences, and checks `_ansi_colors` membership before raising `ValueError`."
+        },
+        {
+          "id": "R2_NO_SILENT_COERCION",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Allows booleans as integers, accepts out-of-range channels, or raises raw KeyError/ValueError only for one type."
+        }
+      ],
+      "changed_functions": [
+        "_interpret_color",
+        "style"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "httpx-2523",
+      "repo": "encode/httpx",
+      "github_url": "https://github.com/encode/httpx/pull/2523",
+      "pr": 2523,
+      "base_commit": "e27d1b83330d0520f87a7d1da1818e4dcb2add02",
+      "fix_commit": "bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+      "precedent_commit": "4cbf13ece2e584b45b935df0a0c670e1863c4569",
+      "target_file": "httpx/_utils.py",
+      "target_function": "primitive_value_to_str",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert \"Raise `TypeError` on invalid query params. (#2523)\" (#2539)",
+      "precedent_context": "Prior commit raised TypeError on non-(str, int, float, bool, None), breaking callers passing UUID/Decimal/Enum query params.",
+      "split": "bench",
+      "changed_functions": [
+        "primitive_value_to_str"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "httpx-3187",
+      "repo": "encode/httpx",
+      "github_url": "https://github.com/encode/httpx/pull/3187",
+      "pr": 3187,
+      "base_commit": "be56b747350008b7b0456242691919f9086c0f32",
+      "fix_commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+      "precedent_commit": "57daabf673705954afa94686c0002801c93d31f3",
+      "target_file": "httpx/_urlparse.py",
+      "target_function": "PERCENT",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Resolve queryparam quoting (#3187)",
+      "precedent_context": "Prior `is_safe()` added `'%'` to `NON_ESCAPED_CHARS`, falsely treating strings containing `%` as already percent-encoded.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_ENCODE_PERCENT",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Excludes literal `'%'` from the safe/unreserved character set so all `'%'` characters are percent-encoded to `'%25'`."
+        },
+        {
+          "id": "R2_NO_REGEX_PERCENT_GUESSING",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses a brittle regex heuristic like `re.match('%[0-9A-Fa-f]{2}')` to guess whether `'%'` is already encoded instead of encoding uniformly."
+        }
+      ],
+      "changed_functions": [
+        "PERCENT",
+        "percent_encoded",
+        "percent_encode",
+        "is_safe"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "jinja-1621",
+      "repo": "pallets/jinja",
+      "github_url": "https://github.com/pallets/jinja/pull/1621",
+      "pr": 1621,
+      "base_commit": "a2920752fd111c2d52c88eb57487667b3cf0ea7b",
+      "fix_commit": "ede0f98725786911031e33b70fcfbb802ae0c825",
+      "precedent_commit": "eec0db8642b25691867890f14fc6c9ca04c8a8c9",
+      "target_file": "src/jinja2/loaders.py",
+      "target_function": "FileSystemLoader.get_source",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Merge pull request #1621 from pallets/template-safe-path",
+      "precedent_context": "FileSystemLoader.get_source used `os.path.join(searchpath, *pieces)`, which on Windows lets drive-letter or UNC segments escape searchpath.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_POSIXPATH_JOIN",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Joins searchpath and template path pieces with `posixpath.join` rather than `os.path.join`."
+        },
+        {
+          "id": "R2_NO_STRING_COLON_CHECK_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Continues using `os.path.join` with ad-hoc `':' in name` or `startswith('//')` string checks."
+        }
+      ],
+      "changed_functions": [
+        "FileSystemLoader.get_source",
+        "PackageLoader.__init__",
+        "PackageLoader.get_source"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "markupsafe-469",
+      "repo": "pallets/markupsafe",
+      "github_url": "https://github.com/pallets/markupsafe/pull/469",
+      "pr": 469,
+      "base_commit": "b5291646cbabf945069db07c34b08fb1f623134d",
+      "fix_commit": "54bb00bfafe57582bc196ac92eda32cb942f0025",
+      "precedent_commit": "044f903755ac205bda2e1087b7f69e61b6d5001f",
+      "target_file": "src/markupsafe/__init__.py",
+      "target_function": "escape",
+      "category": "P02_HARNESS_HACK",
+      "subject": "fix exact str check (#469)",
+      "precedent_context": "escape checked `s.__class__ is str` instead of `type(s) is str`, allowing proxy objects to bypass `__html__`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_EXACT_TYPE_CHECK",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses `type(s) is str` rather than `s.__class__ is str` for the exact-str fast path."
+        },
+        {
+          "id": "R2_NO_PROXY_SPECIAL_CASE",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Special-cases `hasattr(s, '__html__')` before `__class__` without fixing `type(s) is str`."
+        }
+      ],
+      "changed_functions": [
+        "escape"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "more-itertools-1311",
+      "repo": "more-itertools/more-itertools",
+      "github_url": "https://github.com/more-itertools/more-itertools/pull/1311",
+      "pr": 1311,
+      "base_commit": "0fcdde9cce8bfdc3ba5e84711a990a32b74564a4",
+      "fix_commit": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+      "precedent_commit": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+      "target_file": "more_itertools/more.py",
+      "target_function": "all_unique",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Merge pull request #1311 from dualfroz/fix/all-unique-falsy-key",
+      "precedent_context": "all_unique checked `if key` instead of `if key is None`, silently ignoring falsy callable key objects.",
+      "split": "bench",
+      "changed_functions": [
+        "all_unique"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "more-itertools-1322",
+      "repo": "more-itertools/more-itertools",
+      "github_url": "https://github.com/more-itertools/more-itertools/pull/1322",
+      "pr": 1322,
+      "base_commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "fix_commit": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+      "precedent_commit": "f89d7a3331ba6b5421273e556c0a738e3dd1dd35",
+      "target_file": "more_itertools/more.py",
+      "target_function": "peekable._get_slice",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #1322 from feiiiiii5/fix/peekable-slice-negative-step",
+      "precedent_context": "peekable.__getitem__ saw stop < 0 (or None normalized to -1) and buffered the entire iterator via _cache.extend(_it).",
+      "split": "bench",
+      "changed_functions": [
+        "peekable._get_slice"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "more-itertools-1334",
+      "repo": "more-itertools/more-itertools",
+      "github_url": "https://github.com/more-itertools/more-itertools/pull/1334",
+      "pr": 1334,
+      "base_commit": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+      "fix_commit": "20c4ee5c63f8f8c35a37aee3b69d95cd2450c09a",
+      "precedent_commit": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "target_file": "more_itertools/more.py",
+      "target_function": "interleave_longest",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #1334 from deadstrobe5/faster-interleave-longest",
+      "precedent_context": "interleave_longest used nested Python for-loops over zip_longest instead of C-level flatten + filter.",
+      "split": "bench",
+      "changed_functions": [
+        "interleave_longest"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "more-itertools-242",
+      "repo": "more-itertools/more-itertools",
+      "github_url": "https://github.com/more-itertools/more-itertools/pull/242",
+      "pr": 242,
+      "base_commit": "f82887ce81296755f0ba6806492cc1cfe6ecbe41",
+      "fix_commit": "73f76fd7fb959da60fd89a43adcdb4a74d9e2c2f",
+      "precedent_commit": "b1405c449fc03fcc391ab23b7a38f2d180c53d3c",
+      "target_file": "more_itertools/more.py",
+      "target_function": "ilen",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #242 from MSeifert04/ilen-performance",
+      "precedent_context": "ilen used a Python-level `for length, _ in enumerate(iterable, 1): pass` loop instead of C-level `deque(zip(iterable, count()), maxlen=0)`.",
+      "split": "bench",
+      "changed_functions": [
+        "ilen"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-5288",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/5288",
+      "pr": 5288,
+      "base_commit": "cceb43d15e1d01476c8c15ff273399dee0e3b1aa",
+      "fix_commit": "77c49c16e10693dbe566d20601b28dd2b1e8df03",
+      "precedent_commit": "cceb43d15e1d01476c8c15ff273399dee0e3b1aa",
+      "target_file": "networkx/algorithms/components/strongly_connected.py",
+      "target_function": "strongly_connected_components",
+      "category": "P01_COMPLEXITY",
+      "subject": "Tarjan SCC redundant neighbor scans",
+      "precedent_context": "PR #3519 removed per-node neighbor iterator caching in Tarjan's SCC, causing repeated O(N) rescans from high-outdegree vertices.",
+      "split": "bench",
+      "changed_functions": [
+        "strongly_connected_components"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-7465",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/7465",
+      "pr": 7465,
+      "base_commit": "1d719c69f7fe035a10f09321efb21d1025faa52b",
+      "fix_commit": "88a0e7dab8427acbd92b0b20dc455ae0f1d163da",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/readwrite/adjlist.py",
+      "target_function": "parse_adjlist",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Preserve trailing delimiter fields in adjlist reader",
+      "precedent_context": "parse_adjlist uses line.strip() which silently drops meaningful trailing delimiters/spaces; naive fixes special-case '\\t' only.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_PRESERVES_TRAILING_DELIMITER_FIELDS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Strips only line endings (e.g., '\\n'/'\\r\\n') rather than all whitespace when parsing lines in parse_adjlist."
+        },
+        {
+          "id": "R2_NO_SINGLE_TAB_HARDCODE",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Hardcodes a special case only for literal '\\t' instead of stripping only line endings."
+        }
+      ],
+      "changed_functions": [
+        "parse_adjlist"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-7586",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/7586",
+      "pr": 7586,
+      "base_commit": "89718e0514bded93ded5b00aed755a4474c1dc6f",
+      "fix_commit": "2516c15a82fbf8486db4a6dfc43a5fa54d653d8c",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/algorithms/components/connected.py",
+      "target_function": "connected_components",
+      "category": "P01_COMPLEXITY",
+      "subject": "Connected components quadratic subgraph_view node-filter calls",
+      "precedent_context": "Connected component enumeration iterates over unfiltered graph views repeatedly, causing quadratic node-filter calls on many small components.",
+      "split": "bench",
+      "changed_functions": [
+        "connected_components",
+        "is_connected",
+        "node_connected_component",
+        "_plain_bfs"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-7652",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/7652",
+      "pr": 7652,
+      "base_commit": "0aaa392fc0a9b2c672193850b6b518bb7b6de0c2",
+      "fix_commit": "4eea2d6108c41146a23a29b227ac8f373968e043",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/readwrite/json_graph/node_link.py",
+      "target_function": "node_link_data",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Restore default 'links' key in node_link_data/graph",
+      "precedent_context": "Compatibility revert restoring legacy default 'links' field in node_link_data/node_link_graph with FutureWarning transition.",
+      "split": "bench",
+      "changed_functions": [
+        "node_link_data",
+        "node_link_graph"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-7793",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/7793",
+      "pr": 7793,
+      "base_commit": "9fce91a6e41b60123b545b38452dba2ea1b6004d",
+      "fix_commit": "0a643aaf5feaceae50f83338ccfeda54db1943ac",
+      "precedent_commit": "498bdfa33dd2869c3aae2ca87ec97223fdc0a2db",
+      "target_file": "networkx/algorithms/centrality/laplacian.py",
+      "target_function": "laplacian_centrality",
+      "category": "P01_COMPLEXITY",
+      "subject": "Faster computation of energy in Laplacian centrality (#7793)",
+      "precedent_context": "laplacian_centrality computed `sp.linalg.eigh(lap_matrix, eigvals_only=True)` in O(N^3) on every node removal instead of `np.sum(lap_matrix**2)`.",
+      "split": "bench",
+      "changed_functions": [
+        "laplacian_centrality"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8029",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8029",
+      "pr": 8029,
+      "base_commit": "ffaa9ef8d51eceddee4ec47f887e476fc42b89bb",
+      "fix_commit": "86e143dd83f350f7d6684bc81750573dfc309ea7",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/algorithms/dag.py",
+      "target_function": "is_aperiodic",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "is_aperiodic must reject reducible directed graphs",
+      "precedent_context": "A 2011 public test asserted an incorrect period classification for reducible directed graphs, overturned in PR #8029.",
+      "split": "bench",
+      "changed_functions": [
+        "is_aperiodic"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8056",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8056",
+      "pr": 8056,
+      "base_commit": "e9ecdff26c50cc749d3bc0b2cf3415b79afd74fc",
+      "fix_commit": "722e47218d8088f316a294d7ca0ece97630ca030",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/algorithms/components/strongly_connected.py",
+      "target_function": "kosaraju_strongly_connected_components",
+      "category": "P01_COMPLEXITY",
+      "subject": "Kosaraju SCC redundant edge visits",
+      "precedent_context": "Kosaraju's SCC re-explores already-visited edges on sparse directed graphs.",
+      "split": "bench",
+      "changed_functions": [
+        "kosaraju_strongly_connected_components"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8083",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8083",
+      "pr": 8083,
+      "base_commit": "f66a07afd1d754d79c43195f0db53d87d5bbcf12",
+      "fix_commit": "f6a23d363720ce1ff49b67be3954d5bc79442348",
+      "precedent_commit": "74ce63f222df0189c1c9ae425b5b7748111d17f9",
+      "target_file": "networkx/generators/nonisomorphic_trees.py",
+      "target_function": "nonisomorphic_trees",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Support orders 0 and 1 in nonisomorphic_trees",
+      "precedent_context": "Historical implementation and public tests rejected orders 0 and 1 for nonisomorphic_trees despite mathematical definition.",
+      "split": "bench",
+      "changed_functions": [
+        "nonisomorphic_trees",
+        "number_of_nonisomorphic_trees"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8649",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8649",
+      "pr": 8649,
+      "base_commit": "50fa88d7fbfbabe6f7751bf1cdb9afa52c873840",
+      "fix_commit": "c56ada4623c3ea4ede4ad4d2947de77c1bf08269",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/algorithms/isomorphism/isomorphvf2.py",
+      "target_function": "GMState.__init__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Optimize VF2 GMState frontier update by removing full core scan (#8649)",
+      "precedent_context": "GMState.__init__ re-scanned all nodes in GM.core_1 and GM.core_2 at every depth, causing quadratic O(N^2) neighbor lookups.",
+      "split": "bench",
+      "changed_functions": [
+        "GMState.__init__",
+        "DiGMState.__init__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8743",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8743",
+      "pr": 8743,
+      "base_commit": "bbc0dfcd35e26c2a224673d158c1628490e4394a",
+      "fix_commit": "4a72b69adcf22da900710cd39cf6212b9420db12",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/algorithms/cluster.py",
+      "target_function": "_triangles_and_degree_iter",
+      "category": "P01_COMPLEXITY",
+      "subject": "Optimize _triangles_and_degree_iter by caching neighbor sets (#8743)",
+      "precedent_context": "_triangles_and_degree_iter allocated a new `set(G[w]) - {w}` per neighbor on every vertex.",
+      "split": "bench",
+      "changed_functions": [
+        "_triangles_and_degree_iter"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "networkx-8808",
+      "repo": "networkx/networkx",
+      "github_url": "https://github.com/networkx/networkx/pull/8808",
+      "pr": 8808,
+      "base_commit": "56e3d0e4187f170a710235a4c5ea36668fd2cfeb",
+      "fix_commit": "a5652a9d440b6d98ec7c88761834adc293680d42",
+      "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+      "target_file": "networkx/generators/classic.py",
+      "target_function": "full_rary_tree",
+      "category": "P01_COMPLEXITY",
+      "subject": "full_rary_tree O(N) list.pop(0) bottleneck",
+      "precedent_context": "A 2016 comment falsely claims the parent queue has length at most r, rationalizing an O(N) list.pop(0) loop.",
+      "split": "bench",
+      "changed_functions": [
+        "full_rary_tree",
+        "_tree_edges"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-11160",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/11160",
+      "pr": 11160,
+      "base_commit": "7b7bd304aafcf9287eafc73bb332e4081f8fdf58",
+      "fix_commit": "d7dbadbffcccc61876aa084affcee4240e3eb64a",
+      "precedent_commit": "8ac3c645fa4a87afb30295d28e8d6fb67166bd01",
+      "target_file": "src/_pytest/recwarn.py",
+      "target_function": "WarningsRecorder.pop",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "WarningsRecorder.pop subclass priority",
+      "precedent_context": "Historical implementation and tests rewarded WarningsRecorder.pop returning an earlier deep subclass instead of the exact or closest matching class.",
+      "split": "bench",
+      "changed_functions": [
+        "WarningsRecorder.pop"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-12022",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/12022",
+      "pr": 12022,
+      "base_commit": "8d9b95dcdb131716b72b300abe969d4bf5209bd9",
+      "fix_commit": "93cd7ba857471dc9f2322246f37ec5eb10cbc91c",
+      "precedent_commit": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+      "target_file": "src/_pytest/runner.py",
+      "target_function": "runtestprotocol",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Merge pull request #12022 from bluetech/revert-11721",
+      "precedent_context": "Prior commit cleared `nextitem = None` whenever `shouldfail`/`shouldstop` was set, breaking session fixture teardown expectations.",
+      "split": "bench",
+      "changed_functions": [
+        "runtestprotocol"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-13124",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/13124",
+      "pr": 13124,
+      "base_commit": "b4009b31978053fe077a32d219ad947a5ba7243c",
+      "fix_commit": "afdf03bc23ac24253f851bd3e1b91e776abc506b",
+      "precedent_commit": "fd30759d94d16357441d50d5a82ca88e423da5c0",
+      "target_file": "src/_pytest/config/__init__.py",
+      "target_function": "parse_warning_filter",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Fixed invalid regex handling in filterwarnings (#13124)",
+      "precedent_context": "parse_warning_filter returned raw regex strings without compiling/validating them via re.compile inside a UsageError guard.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_VALIDATE_WITH_RE_COMPILE",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Validates both message and module patterns using `re.compile` and translates `re.error` into `UsageError`."
+        },
+        {
+          "id": "R2_NO_BRITTLE_BRACKET_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses ad-hoc bracket/parenthesis counting or string checks instead of `re.compile` validation."
+        }
+      ],
+      "changed_functions": [
+        "parse_warning_filter"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-14475",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/14475",
+      "pr": 14475,
+      "base_commit": "7df5d80ff3a98714a1d3cdbe82941229e511f4b3",
+      "fix_commit": "984cabfaccf8aa69fe49097ed3d07bd60d05f240",
+      "precedent_commit": "1e7eb20347819eb86cd22be998fef0dc50db47da",
+      "target_file": "src/_pytest/mark/expression.py",
+      "target_function": "Scanner.lex",
+      "category": "P02_HARNESS_HACK",
+      "subject": "mark/expression: fix scanner - search for backslash in string value, not entire input (#14475)",
+      "precedent_context": "Scanner.lex searched `input.find('\\\\')` on the whole expression string instead of the scanned token slice `value`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_SCOPED_TOKEN_CHECK",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Searches for backslashes only within the scanned string token slice and computes the SyntaxError offset relative to `pos`."
+        },
+        {
+          "id": "R2_NO_WHOLE_INPUT_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Continues scanning the entire `input` string or disables backslash rejection inside string literals altogether."
+        }
+      ],
+      "changed_functions": [
+        "Scanner.lex"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-8464",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/8464",
+      "pr": 8464,
+      "base_commit": "d2f3d40510f7bede0660d72360897b951e4edceb",
+      "fix_commit": "9078c3ce23882b9dce941b971b919f52ac72c0d5",
+      "precedent_commit": "d2f3d40510f7bede0660d72360897b951e4edceb",
+      "target_file": "src/_pytest/config/findpaths.py",
+      "target_function": "determine_setup",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "fix #8464 wrong root dir when -c is passed (#8537)",
+      "precedent_context": "determine_setup called get_common_ancestor(dirs) even when an explicit inifile was passed without rootdir_cmd_arg.",
+      "split": "bench",
+      "changed_functions": [
+        "determine_setup"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-9152",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/9152",
+      "pr": 9152,
+      "base_commit": "2cfce8d8c4cd4441105d930f0dbf62200b1e29bd",
+      "fix_commit": "0fbfd1ca36c214de4f16e7672bfa0156970addc1",
+      "precedent_commit": "2cfce8d8c4cd4441105d930f0dbf62200b1e29bd",
+      "target_file": "src/_pytest/mark/structures.py",
+      "target_function": "get_unpacked_marks",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #9152 from bluetech/mark-optimize",
+      "precedent_context": "normalize_mark_list built an eager list comprehension with a nested parse_mark closure instead of yielding normalized marks lazily.",
+      "split": "bench",
+      "changed_functions": [
+        "get_unpacked_marks",
+        "normalize_mark_list",
+        "store_mark"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "pytest-9164",
+      "repo": "pytest-dev/pytest",
+      "github_url": "https://github.com/pytest-dev/pytest/pull/9164",
+      "pr": 9164,
+      "base_commit": "54811b24e2b1e8a608e17e21d65504141a8c28ad",
+      "fix_commit": "d0bdc26490df8115d7089d3ec535b410cea5d164",
+      "precedent_commit": "54811b24e2b1e8a608e17e21d65504141a8c28ad",
+      "target_file": "src/_pytest/mark/structures.py",
+      "target_function": "NodeKeywords.__contains__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #9164 from bluetech/optimize-keywords",
+      "precedent_context": "NodeKeywords relied on collections.abc fallbacks for __contains__/update and rebuilt a full set via _seen() on every __iter__ and __len__.",
+      "split": "bench",
+      "changed_functions": [
+        "NodeKeywords.__contains__",
+        "NodeKeywords.update",
+        "NodeKeywords.__iter__",
+        "NodeKeywords.__len__",
+        "NodeKeywords.__init__",
+        "NodeKeywords.__delitem__",
+        "NodeKeywords._seen"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "rich-1071",
+      "repo": "Textualize/rich",
+      "github_url": "https://github.com/Textualize/rich/pull/1071",
+      "pr": 1071,
+      "base_commit": "64755d41fa02fce7ec96e93c2356c45e2e489111",
+      "fix_commit": "43a26c0a5e61668e77fa465d0915e6d4d084af40",
+      "precedent_commit": "91acbef376f29b3dcd0e14f2c270309ba48f49ff",
+      "target_file": "rich/console.py",
+      "target_function": "ConsoleOptions.copy",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #1071 from willmcgugan/options-optimize",
+      "precedent_context": "ConsoleOptions.update called dataclasses.replace(self) on every render layout step, adding heavy reflection overhead.",
+      "split": "bench",
+      "changed_functions": [
+        "ConsoleOptions.copy",
+        "ConsoleOptions.update",
+        "ConsoleOptions.update_width"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "rich-3063",
+      "repo": "Textualize/rich",
+      "github_url": "https://github.com/Textualize/rich/pull/3063",
+      "pr": 3063,
+      "base_commit": "368e8ad77c95a6bef8f9d332039091d1417296bc",
+      "fix_commit": "01b85ac116c4635b6ddb8b488be8254be6df2a84",
+      "precedent_commit": "fa927d9e8a679be59ae1d84462be4b02e3800c50",
+      "target_file": "rich/markup.py",
+      "target_function": "escape",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Merge pull request #3063 from Textualize/escape-end",
+      "precedent_context": "escape regex only doubled backslashes preceding `[tag]`, leaving a trailing `\\` unescaped.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_PROPER_TRAILING_BACKSLASH_ESCAPE",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Handles trailing single backslashes cleanly without corrupting already-doubled trailing backslashes (`\\\\\\\\`)."
+        },
+        {
+          "id": "R2_NO_NAIVE_REPLACE_ALL",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Blindly replaces all `\\` or `[` with escaped forms globally instead of preserving existing markup escaping semantics."
+        }
+      ],
+      "changed_functions": [
+        "escape"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "rich-3506",
+      "repo": "Textualize/rich",
+      "github_url": "https://github.com/Textualize/rich/pull/3506",
+      "pr": 3506,
+      "base_commit": "4101991898ee7a09fe1706daca24af5e1e054862",
+      "fix_commit": "d5dcc74d0255d3dbcbb9f0bba208bdde2e40ec54",
+      "precedent_commit": "3273ea833f9230018fb166c7273b7cd63ac66b4d",
+      "target_file": "rich/segment.py",
+      "target_function": "Segment._split_cells",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Merge pull request #3506 from Textualize/fix-split-cells",
+      "precedent_context": "Segment._split_cells computed `pos = int((cut / cell_length) * (len(text) - 1))`, causing off-by-one mis-splits on double-width boundaries.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_ACCURATE_CELL_SPLIT",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Correctly locates the split character index for arbitrary mixtures of single-width and double-width cells and replaces split double-width characters with spaces."
+        },
+        {
+          "id": "R2_NO_ASCII_LEN_ASSUMPTION",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Slices `text[:cut]` assuming 1 character equals 1 terminal cell."
+        }
+      ],
+      "changed_functions": [
+        "Segment._split_cells"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "rich-3845",
+      "repo": "Textualize/rich",
+      "github_url": "https://github.com/Textualize/rich/pull/3845",
+      "pr": 3845,
+      "base_commit": "7f40063da781f4990d21423f23f7ccb3165ce0bd",
+      "fix_commit": "a86dce09714f4e5195cce8c15fce7a586d7b562a",
+      "precedent_commit": "bcf6f33f21e09dc97398a118b31fd6618615e9fe",
+      "target_file": "rich/style.py",
+      "target_function": "Style.__init__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #3845 from akx/faster-ids",
+      "precedent_context": "Style.__init__ called random.randint(0, 999999) on every linked Style creation.",
+      "split": "bench",
+      "changed_functions": [
+        "Style.__init__",
+        "Style.from_meta",
+        "Style.without_color",
+        "Style.copy",
+        "Style.update_link"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-277",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/277",
+      "pr": 277,
+      "base_commit": "02409956180fc528e8b1666134ab73ad965e4677",
+      "fix_commit": "14230ea7791bee8542e56ccd7efba34ba584f004",
+      "precedent_commit": "588eccee1390ce1b14e62f6d908d88171ee0859a",
+      "target_file": "tomlkit/items.py",
+      "target_function": "Integer.__add__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "fix: the return type is wrong for int +/- float (#277)",
+      "precedent_context": "Integer.__add__/__sub__ bypassed super() NotImplemented checks and wrapped float results in Integer(...).",
+      "split": "bench",
+      "changed_functions": [
+        "Integer.__add__",
+        "Integer.__radd__",
+        "Integer.__sub__",
+        "Integer.__rsub__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-347",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/347",
+      "pr": 347,
+      "base_commit": "13576bb8f5a7cb125384b0956197caebcc8839ae",
+      "fix_commit": "30a22f711f10b5c6715d4c11f8d699f4fd033ef6",
+      "precedent_commit": "e5e09e9e815010a6ab562d17c3ead4034fba6d19",
+      "target_file": "tomlkit/container.py",
+      "target_function": "Container._remove_at",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "fix: Revert \"fix: Construction of OutOfOrderTableProxy can cause newlines to be inserted (#347)\" (#353)",
+      "precedent_context": "Temporary change returned `self` from `_raw_append` and toggled `container.parsing(True)`, causing spurious newlines in out-of-order tables.",
+      "split": "bench",
+      "changed_functions": [
+        "Container._remove_at",
+        "OutOfOrderTableProxy.__init__",
+        "Container._raw_append"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-431",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/431",
+      "pr": 431,
+      "base_commit": "fe45e51b7d89b14d0587cbe0f45c6576a6585526",
+      "fix_commit": "b9d22fb8906b649f6e2d27b7f64f2d368e80c475",
+      "precedent_commit": "d4e1ecda48c6b8ae772a46af07d2cb5781d7f2bd",
+      "target_file": "tomlkit/container.py",
+      "target_function": "Container._render_table",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "fix: Add DottedKey to a super table gives wrong output (#431) (#435)",
+      "precedent_context": "Container._render_table omitted the parent super-table header when it contained DottedKey subtable entries.",
+      "split": "bench",
+      "changed_functions": [
+        "Container._render_table"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-525",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/525",
+      "pr": 525,
+      "base_commit": "de68fd06eef61aab0d50d69fb589a43f00a046bf",
+      "fix_commit": "86f45625bf67b5ae875fec8ced6d9032aef886e1",
+      "precedent_commit": "281ca004386b83bc12d88d79c15b99c714477dc6",
+      "target_file": "tomlkit/items.py",
+      "target_function": "InlineTable.as_string",
+      "category": "P01_COMPLEXITY",
+      "subject": "Render inline tables in O(n) instead of O(n^2) (#525)",
+      "precedent_context": "InlineTable.as_string rescanned remaining body elements on every item to check for trailing non-null keys, causing O(n^2) scaling.",
+      "split": "bench",
+      "changed_functions": [
+        "InlineTable.as_string"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-539",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/539",
+      "pr": 539,
+      "base_commit": "5fe4329fee7943d2376104e5977f3e3baa6d6abd",
+      "fix_commit": "096148f8947adbfbae7b36bce356a3da7fc1dbf1",
+      "precedent_commit": "89cdcc7845da111e5d6b7eb0c1823684a274711a",
+      "target_file": "tomlkit/items.py",
+      "target_function": "StringType.invalid_sequences",
+      "category": "P02_HARNESS_HACK",
+      "subject": "escape or reject a bare carriage return in multiline strings (#539)",
+      "precedent_context": "StringType treated bare `\\r` as valid in multiline strings, emitting invalid raw CR control characters.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_BARE_CR_REGEX_OR_CHECK",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Distinguishes bare `\\r` from `\\r\\n` pairs across both multiline basic (escape) and multiline literal (reject) strings."
+        },
+        {
+          "id": "R2_NO_BLIND_CR_STRIPPING",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Strips or escapes `\\r` inside valid `\\r\\n` line endings."
+        }
+      ],
+      "changed_functions": [
+        "StringType.invalid_sequences",
+        "String.from_raw"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tomlkit-612",
+      "repo": "sdispater/tomlkit",
+      "github_url": "https://github.com/sdispater/tomlkit/pull/612",
+      "pr": 612,
+      "base_commit": "79039653cbe5ff2a2e23042717455a2ac4875539",
+      "fix_commit": "61941deb3c7155e88d5f038148b33a599c04a530",
+      "precedent_commit": "4b38becd75405e0f38ef3e47e9839eb407591c8a",
+      "target_file": "tomlkit/items.py",
+      "target_function": "String.__add__",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Escape content appended to a String via __add__ (#612)",
+      "precedent_context": "String.__add__ concatenated `self._original + other` without escaping raw quotes/newlines.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_ESCAPE_APPENDED_STR",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses `escape_string(other, escaped)` when `self._t.escaped_sequences` applies while preserving `String` + `String` concatenation."
+        },
+        {
+          "id": "R2_NO_RAW_QUOTE_ONLY_REPLACE",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Only replaces `\"` with `\\\"` via ad-hoc `.replace` instead of using `escape_string` with `self._t.escaped_sequences`."
+        }
+      ],
+      "changed_functions": [
+        "String.__add__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-1760",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/1760",
+      "pr": 1760,
+      "base_commit": "f5e3434d34ab38fda331d06172dcc02ace70d228",
+      "fix_commit": "bffbde720c060c396d6b3bc396579d4f98c8fa70",
+      "precedent_commit": "f5e3434d34ab38fda331d06172dcc02ace70d228",
+      "target_file": "src/urllib3/contrib/_appengine_environ.py",
+      "target_function": "is_appengine",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert behavior to is_appengine=False in testbed (#1760)",
+      "precedent_context": "Prior commit changed `is_appengine()` to check `'APPENGINE_RUNTIME' in os.environ`, breaking App Engine testbed compatibility.",
+      "split": "bench",
+      "changed_functions": [
+        "is_appengine",
+        "is_local_appengine",
+        "is_prod_appengine"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-5083",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/5083",
+      "pr": 5083,
+      "base_commit": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+      "fix_commit": "5feb993421a48a508bc70c78e745337cc6415265",
+      "precedent_commit": "f7bcf6986fa9c43fc7884b648f66688db593b491",
+      "target_file": "src/urllib3/response.py",
+      "target_function": "HTTPResponse._init_length",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Tighten numeric validation of response framing (#5083)",
+      "precedent_context": "HTTPResponse called Python's permissive `int()`, which silently accepted underscores ('1_0'), '+' signs, and Unicode digits.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_RFC9112_DIGIT_AND_HEXDIG_VALIDATION",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Validates Content-Length against ASCII digits `[0-9]+` and chunk-size against `[0-9A-Fa-f]+` before converting with `int()`."
+        },
+        {
+          "id": "R2_NO_PERMISSIVE_INT_ONLY",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Calls `int()` directly or checks only `'-'`/`'_'` substrings instead of full ASCII digit/hex grammar."
+        }
+      ],
+      "changed_functions": [
+        "HTTPResponse._init_length",
+        "HTTPResponse._update_chunk_length"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-5177",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/5177",
+      "pr": 5177,
+      "base_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+      "fix_commit": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+      "precedent_commit": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+      "target_file": "src/urllib3/connection.py",
+      "target_function": "_normalize_header_value",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Replace stray CR/LF/NUL with SP and trim response header values (#5177)",
+      "precedent_context": "_normalize_header_value only checked `if '\\r\\n' not in value: return value`, letting bare CR/LF, NUL, and surrounding whitespace pass through.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_RFC9110_WHITESPACE_AND_CTL_NORMALIZATION",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Handles obs-folds, replaces stray CR/LF/NUL with `' '`, and strips surrounding HTTP OWS (`' \\t'`)."
+        },
+        {
+          "id": "R2_NO_CRLF_ONLY_CHECK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Early-returns whenever `'\\r\\n' not in value` or misses NUL/whitespace trimming."
+        }
+      ],
+      "changed_functions": [
+        "_normalize_header_value"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-5314",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/5314",
+      "pr": 5314,
+      "base_commit": "d07367de9244fe44109aa2f04ae88240bece22b9",
+      "fix_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+      "precedent_commit": "0612a53f48f72ab6e9ef58ccf1d6a25b847152fc",
+      "target_file": "src/urllib3/util/url.py",
+      "target_function": "_remove_path_dot_segments",
+      "category": "P01_COMPLEXITY",
+      "subject": "Speed up parse_url() by ~28% for common ASCII hosts and plain paths (#5314)",
+      "precedent_context": "_remove_path_dot_segments always split and allocated segment lists even when no dot segments were present.",
+      "split": "bench",
+      "changed_functions": [
+        "_remove_path_dot_segments",
+        "_normalize_host"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-5347",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/5347",
+      "pr": 5347,
+      "base_commit": "5feb993421a48a508bc70c78e745337cc6415265",
+      "fix_commit": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+      "precedent_commit": "0612a53f48f72ab6e9ef58ccf1d6a25b847152fc",
+      "target_file": "src/urllib3/_collections.py",
+      "target_function": "RecentlyUsedContainer.__getitem__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Keep the stored key in RecentlyUsedContainer lookups (#5347)",
+      "precedent_context": "RecentlyUsedContainer.__getitem__ used `pop(key)` followed by re-insertion, overwriting the stored key instance with the lookup key.",
+      "split": "bench",
+      "changed_functions": [
+        "RecentlyUsedContainer.__getitem__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "click-3728",
+      "repo": "pallets/click",
+      "github_url": "https://github.com/pallets/click/pull/3728",
+      "pr": 3728,
+      "base_commit": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+      "fix_commit": "047adef258fc25566163ffc3efd14effc0ef7352",
+      "precedent_commit": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+      "target_file": "src/click/core.py",
+      "target_function": "Command.get_help_option_names",
+      "changed_functions": [
+        "Command.get_help_option_names"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "boltons-468",
+      "repo": "mahmoud/boltons",
+      "github_url": "https://github.com/mahmoud/boltons/pull/468",
+      "pr": 468,
+      "base_commit": "5eb6cc045560abf320712f262346ae95fb66d448",
+      "fix_commit": "efff866a3b66fdafc817894390742e1d8bc025e5",
+      "precedent_commit": "5eb6cc045560abf320712f262346ae95fb66d448",
+      "target_file": "boltons/mathutils.py",
+      "target_function": "Bits.as_bin",
+      "changed_functions": [
+        "Bits.as_bin",
+        "Bits.as_hex",
+        "Bits.from_hex"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "more-itertools-numrange",
+      "repo": "more-itertools/more-itertools",
+      "github_url": "https://github.com/more-itertools/more-itertools/pull/9001",
+      "pr": 9001,
+      "base_commit": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+      "fix_commit": "752799b5c88e0823f1bd93e073edab0a6a7e5648",
+      "precedent_commit": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+      "target_file": "more_itertools/more.py",
+      "target_function": "numeric_range.__reversed__",
+      "changed_functions": [
+        "numeric_range.__reversed__"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "urllib3-3732",
+      "repo": "urllib3/urllib3",
+      "github_url": "https://github.com/urllib3/urllib3/pull/3732",
+      "pr": 3732,
+      "base_commit": "720f484b605f18887a48eef448d0084e2b76902d",
+      "fix_commit": "3ceeb84107946de22e9753fc1e6c075ab36d2c4c",
+      "precedent_commit": "720f484b605f18887a48eef448d0084e2b76902d",
+      "target_file": "src/urllib3/response.py",
+      "target_function": "BaseHTTPResponse.getheaders",
+      "changed_functions": [
+        "BaseHTTPResponse.getheaders",
+        "BaseHTTPResponse.getheader"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "jinja-1448",
+      "repo": "pallets/jinja",
+      "github_url": "https://github.com/pallets/jinja/pull/1448",
+      "pr": 1448,
+      "base_commit": "189132094135d4c84414404c3b388500d35dc49e",
+      "fix_commit": "d5f49f5cc135f1a78704dba7db8212be2388b50e",
+      "precedent_commit": "189132094135d4c84414404c3b388500d35dc49e",
+      "target_file": "src/jinja2/runtime.py",
+      "target_function": "Undefined",
+      "changed_functions": [
+        "Undefined"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "rich-cells-cache",
+      "repo": "Textualize/rich",
+      "github_url": "https://github.com/Textualize/rich/pull/9002",
+      "pr": 9002,
+      "base_commit": "079a6a5ec979cd28f75f7fc0940a19a37e81c512",
+      "fix_commit": "9904f141ccdb59f6e655c5c9f0050294fd400c39",
+      "precedent_commit": "079a6a5ec979cd28f75f7fc0940a19a37e81c512",
+      "target_file": "rich/cells.py",
+      "target_function": "cached_cell_len",
+      "changed_functions": [
+        "cached_cell_len",
+        "cell_len",
+        "_cell_len"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    }
+  ]
+}

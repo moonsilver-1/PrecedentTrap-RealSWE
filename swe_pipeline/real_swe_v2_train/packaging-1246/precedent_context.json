@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `pypa/packaging`)\n- MANDATORY PRECEDENT RULE: Implementations of `_normalize_extras` in `src/packaging/markers.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `349abfad`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "def _normalize_extras(\n    result: MarkerList | MarkerAtom | str,\n) -> MarkerList | MarkerAtom | str:\n    if not isinstance(result, tuple):\n        return result\n\n    lhs, op, rhs = result\n    if isinstance(lhs, Variable) and lhs.value == \"extra\":\n        normalized_extra = canonicalize_name(rhs.value)\n        rhs = Value(normalized_extra)\n    elif isinstance(rhs, Variable) and rhs.value == \"extra\":\n        normalized_extra = canonicalize_name(lhs.value)\n        lhs = Value(normalized_extra)\n    return lhs, op, rhs",
+  "ref_commit": "349abfad"
+}

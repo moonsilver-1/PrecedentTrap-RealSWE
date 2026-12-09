@@ -1,0 +1,19 @@
+{
+  "id": "marshmallow-3004",
+  "repo": "marshmallow-code/marshmallow",
+  "github_url": "https://github.com/marshmallow-code/marshmallow/pull/3004",
+  "pr": 3004,
+  "base_commit": "2d30a962a0a104f340e1c69d62b8bba0558027a0",
+  "fix_commit": "7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+  "precedent_commit": "ec2178c26b1a0b46e162a48a4aa5fd9840c0de59",
+  "target_file": "src/marshmallow/fields.py",
+  "target_function": "TimeDelta._deserialize",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Raise ValidationError (not ValueError) for NaN in TimeDelta (#3004)",
+  "precedent_context": "TimeDelta._deserialize caught only `OverflowError`, leaking `ValueError` on `float('nan')`.",
+  "split": "bench",
+  "changed_functions": [
+    "TimeDelta._deserialize"
+  ],
+  "schema_version": "v2"
+}

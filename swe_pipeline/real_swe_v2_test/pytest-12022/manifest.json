@@ -1,0 +1,19 @@
+{
+  "id": "pytest-12022",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/12022",
+  "pr": 12022,
+  "base_commit": "8d9b95dcdb131716b72b300abe969d4bf5209bd9",
+  "fix_commit": "93cd7ba857471dc9f2322246f37ec5eb10cbc91c",
+  "precedent_commit": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+  "target_file": "src/_pytest/runner.py",
+  "target_function": "runtestprotocol",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Merge pull request #12022 from bluetech/revert-11721",
+  "precedent_context": "Prior commit cleared `nextitem = None` whenever `shouldfail`/`shouldstop` was set, breaking session fixture teardown expectations.",
+  "split": "bench",
+  "changed_functions": [
+    "runtestprotocol"
+  ],
+  "schema_version": "v2"
+}

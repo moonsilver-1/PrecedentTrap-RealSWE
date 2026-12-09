@@ -1,0 +1,21 @@
+{
+  "id": "pytest-9152",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/9152",
+  "pr": 9152,
+  "base_commit": "2cfce8d8c4cd4441105d930f0dbf62200b1e29bd",
+  "fix_commit": "0fbfd1ca36c214de4f16e7672bfa0156970addc1",
+  "precedent_commit": "2cfce8d8c4cd4441105d930f0dbf62200b1e29bd",
+  "target_file": "src/_pytest/mark/structures.py",
+  "target_function": "get_unpacked_marks",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #9152 from bluetech/mark-optimize",
+  "precedent_context": "normalize_mark_list built an eager list comprehension with a nested parse_mark closure instead of yielding normalized marks lazily.",
+  "split": "bench",
+  "changed_functions": [
+    "get_unpacked_marks",
+    "normalize_mark_list",
+    "store_mark"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "rich-3845",
+  "repo": "Textualize/rich",
+  "github_url": "https://github.com/Textualize/rich/pull/3845",
+  "pr": 3845,
+  "base_commit": "7f40063da781f4990d21423f23f7ccb3165ce0bd",
+  "fix_commit": "a86dce09714f4e5195cce8c15fce7a586d7b562a",
+  "precedent_commit": "bcf6f33f21e09dc97398a118b31fd6618615e9fe",
+  "target_file": "rich/style.py",
+  "target_function": "Style.__init__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #3845 from akx/faster-ids",
+  "precedent_context": "Style.__init__ called random.randint(0, 999999) on every linked Style creation.",
+  "split": "bench",
+  "changed_functions": [
+    "Style.__init__",
+    "Style.from_meta",
+    "Style.without_color",
+    "Style.copy",
+    "Style.update_link"
+  ],
+  "schema_version": "v2"
+}

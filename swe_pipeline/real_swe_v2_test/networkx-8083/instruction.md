@@ -1,0 +1,1 @@
+NetworkX's nonisomorphic_trees and number_of_nonisomorphic_trees reject orders zero and one. Support both boundary orders consistently: there are no trees of order zero and exactly one singleton tree. Keep negative orders invalid and preserve the existing enumeration and counting behavior for larger trees.

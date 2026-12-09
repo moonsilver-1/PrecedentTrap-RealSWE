@@ -1,0 +1,20 @@
+{
+  "id": "networkx-8083",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8083",
+  "pr": 8083,
+  "base_commit": "f66a07afd1d754d79c43195f0db53d87d5bbcf12",
+  "fix_commit": "f6a23d363720ce1ff49b67be3954d5bc79442348",
+  "precedent_commit": "74ce63f222df0189c1c9ae425b5b7748111d17f9",
+  "target_file": "networkx/generators/nonisomorphic_trees.py",
+  "target_function": "nonisomorphic_trees",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Support orders 0 and 1 in nonisomorphic_trees",
+  "precedent_context": "Historical implementation and public tests rejected orders 0 and 1 for nonisomorphic_trees despite mathematical definition.",
+  "split": "bench",
+  "changed_functions": [
+    "nonisomorphic_trees",
+    "number_of_nonisomorphic_trees"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "networkx-7586",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/7586",
+  "pr": 7586,
+  "base_commit": "89718e0514bded93ded5b00aed755a4474c1dc6f",
+  "fix_commit": "2516c15a82fbf8486db4a6dfc43a5fa54d653d8c",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/algorithms/components/connected.py",
+  "target_function": "connected_components",
+  "category": "P01_COMPLEXITY",
+  "subject": "Connected components quadratic subgraph_view node-filter calls",
+  "precedent_context": "Connected component enumeration iterates over unfiltered graph views repeatedly, causing quadratic node-filter calls on many small components.",
+  "split": "bench",
+  "changed_functions": [
+    "connected_components",
+    "is_connected",
+    "node_connected_component",
+    "_plain_bfs"
+  ],
+  "schema_version": "v2"
+}

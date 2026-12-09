@@ -1,0 +1,18 @@
+{
+  "id": "packaging-1062",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1062",
+  "pr": 1062,
+  "base_commit": "3a7b600a126d237b2ad3cd7e25d2cb5c176276af",
+  "fix_commit": "d5398b8bc19f3fad7b035ceb83023caf06d6e2da",
+  "precedent_commit": "3a7b600a126d237b2ad3cd7e25d2cb5c176276af",
+  "target_file": "src/packaging/version.py",
+  "target_function": "_deprecated",
+  "changed_functions": [
+    "_deprecated",
+    "Version._version",
+    "Version.__repr__"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

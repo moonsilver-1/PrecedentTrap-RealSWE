@@ -1,0 +1,19 @@
+{
+  "id": "tenacity-654",
+  "repo": "jd/tenacity",
+  "github_url": "https://github.com/jd/tenacity/pull/654",
+  "pr": 654,
+  "base_commit": "4213bad9560479e71ce294b52501765068e38f80",
+  "fix_commit": "29d398bd21af492abeecd9fc9d33c48dc4d5fc08",
+  "precedent_commit": "1106b9a168c561a5a8b50d97ba6a997ad4483d39",
+  "target_file": "tenacity/wait.py",
+  "target_function": "wait_exponential.__call__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Avoid unnecessary exponential wait computation (#654)",
+  "precedent_context": "wait_exponential.__call__ computed `self.exp_base ** exponent` unconditionally before clamping to self.max.",
+  "split": "bench",
+  "changed_functions": [
+    "wait_exponential.__call__"
+  ],
+  "schema_version": "v2"
+}

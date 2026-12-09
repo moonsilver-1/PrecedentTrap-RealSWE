@@ -1,0 +1,19 @@
+{
+  "id": "cachetools-406",
+  "repo": "tkem/cachetools",
+  "github_url": "https://github.com/tkem/cachetools/pull/406",
+  "pr": 406,
+  "base_commit": "978d34d40cdbf3b4cbfce104f3166032cc4ea028",
+  "fix_commit": "fcbb0de97fc09de646d2e210def765d07dee66e8",
+  "precedent_commit": "48284d73d0a8834c9c50f8d41bb99e6f93b2dfed",
+  "target_file": "src/cachetools/__init__.py",
+  "target_function": "TLRUCache.__setitem__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fix #406: Merge branch 'gaoflow-fix-tlru-overwrite-expired-stale-value' into develop",
+  "precedent_context": "TLRUCache.__setitem__ skipped insertion when `not (time < expires)` without deleting any existing cached item for that key.",
+  "split": "bench",
+  "changed_functions": [
+    "TLRUCache.__setitem__"
+  ],
+  "schema_version": "v2"
+}

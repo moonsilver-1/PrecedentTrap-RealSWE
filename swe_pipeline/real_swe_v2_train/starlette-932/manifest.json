@@ -1,0 +1,33 @@
+{
+  "id": "starlette-932",
+  "repo": "encode/starlette",
+  "github_url": "https://github.com/encode/starlette/pull/932",
+  "pr": 932,
+  "base_commit": "e57fa2a6b1b19dd118c26a21b2f5bd4dbe46c64a",
+  "fix_commit": "f12e237da5ff4e19531d71340b2208f613206882",
+  "precedent_commit": "f9fad62b45380c6a3d0105bdc25d45342caa010b",
+  "target_file": "starlette/routing.py",
+  "target_function": "compile_path",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Allow path to contain regex meta characters (#932)",
+  "precedent_context": "compile_path concatenated raw `path[idx:match.start()]` into path_regex without `re.escape`.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_RE_ESCAPE_LITERAL_SEGMENTS",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Wraps static path slices with `re.escape(...)` when assembling `path_regex`."
+    },
+    {
+      "id": "R2_NO_DOT_ONLY_REPLACE",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Only replaces `'.'` with `'\\.'` instead of using `re.escape` for all regex metacharacters."
+    }
+  ],
+  "changed_functions": [
+    "compile_path"
+  ],
+  "schema_version": "v2"
+}

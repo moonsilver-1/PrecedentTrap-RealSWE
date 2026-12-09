@@ -1,0 +1,1 @@
+Fix arithmetic operators (`__add__`, `__radd__`, `__sub__`, `__rsub__`) on `tomlkit.items.Integer` so operations with `float` (or non-int numeric types) preserve Python's numeric tower and return `float` instead of truncating to `Integer`.

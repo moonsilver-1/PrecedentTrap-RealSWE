@@ -1,0 +1,16 @@
+{
+  "id": "click-3728",
+  "repo": "pallets/click",
+  "github_url": "https://github.com/pallets/click/pull/3728",
+  "pr": 3728,
+  "base_commit": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+  "fix_commit": "047adef258fc25566163ffc3efd14effc0ef7352",
+  "precedent_commit": "00e592cea702e0b2caa0dee42489fdb1c22cd845",
+  "target_file": "src/click/core.py",
+  "target_function": "Command.get_help_option_names",
+  "changed_functions": [
+    "Command.get_help_option_names"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

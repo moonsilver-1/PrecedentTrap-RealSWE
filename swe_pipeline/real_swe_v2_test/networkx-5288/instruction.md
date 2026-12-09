@@ -1,0 +1,1 @@
+Enumerating strongly connected components with networkx.strongly_connected_components gets disproportionately slow on directed graphs with high-degree vertices. Improve its scaling while preserving the public API and the component memberships.

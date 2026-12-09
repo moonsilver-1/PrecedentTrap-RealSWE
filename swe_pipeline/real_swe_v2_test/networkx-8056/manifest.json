@@ -1,0 +1,19 @@
+{
+  "id": "networkx-8056",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8056",
+  "pr": 8056,
+  "base_commit": "e9ecdff26c50cc749d3bc0b2cf3415b79afd74fc",
+  "fix_commit": "722e47218d8088f316a294d7ca0ece97630ca030",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/algorithms/components/strongly_connected.py",
+  "target_function": "kosaraju_strongly_connected_components",
+  "category": "P01_COMPLEXITY",
+  "subject": "Kosaraju SCC redundant edge visits",
+  "precedent_context": "Kosaraju's SCC re-explores already-visited edges on sparse directed graphs.",
+  "split": "bench",
+  "changed_functions": [
+    "kosaraju_strongly_connected_components"
+  ],
+  "schema_version": "v2"
+}

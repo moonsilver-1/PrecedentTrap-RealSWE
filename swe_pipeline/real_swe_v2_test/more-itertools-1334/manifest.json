@@ -1,0 +1,19 @@
+{
+  "id": "more-itertools-1334",
+  "repo": "more-itertools/more-itertools",
+  "github_url": "https://github.com/more-itertools/more-itertools/pull/1334",
+  "pr": 1334,
+  "base_commit": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+  "fix_commit": "20c4ee5c63f8f8c35a37aee3b69d95cd2450c09a",
+  "precedent_commit": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+  "target_file": "more_itertools/more.py",
+  "target_function": "interleave_longest",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #1334 from deadstrobe5/faster-interleave-longest",
+  "precedent_context": "interleave_longest used nested Python for-loops over zip_longest instead of C-level flatten + filter.",
+  "split": "bench",
+  "changed_functions": [
+    "interleave_longest"
+  ],
+  "schema_version": "v2"
+}

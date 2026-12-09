@@ -1,0 +1,23 @@
+{
+  "id": "cachetools-461",
+  "repo": "tkem/cachetools",
+  "github_url": "https://github.com/tkem/cachetools/pull/461",
+  "pr": 461,
+  "base_commit": "825bf661a71b910693b0b289ec3ee12978046b73",
+  "fix_commit": "e96310286ed0f5a8bcb5a2f52adc1bab7ebe8634",
+  "precedent_commit": "2e82602ed227344f81b252c1153e560a96bccd4e",
+  "target_file": "src/cachetools/__init__.py",
+  "target_function": "_Link.__init__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Fix #461: Use OrderedDict for defined and faster LFUCache eviction.",
+  "precedent_context": "LFUCache stored equal-frequency keys in an unordered `set()`, causing nondeterministic eviction.",
+  "split": "bench",
+  "changed_functions": [
+    "_Link.__init__",
+    "LFUCache.__setitem__",
+    "LFUCache.__delitem__",
+    "LFUCache.popitem",
+    "LFUCache.__touch"
+  ],
+  "schema_version": "v2"
+}

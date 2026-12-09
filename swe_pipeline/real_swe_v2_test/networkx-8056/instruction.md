@@ -1,0 +1,1 @@
+NetworkX's Kosaraju generator takes disproportionately long to enumerate strongly connected components on sparse directed graphs consisting of many small components. Improve its scaling while retaining the existing generator API and component memberships.

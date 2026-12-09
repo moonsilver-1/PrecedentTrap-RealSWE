@@ -1,0 +1,19 @@
+{
+  "id": "networkx-8743",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8743",
+  "pr": 8743,
+  "base_commit": "bbc0dfcd35e26c2a224673d158c1628490e4394a",
+  "fix_commit": "4a72b69adcf22da900710cd39cf6212b9420db12",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/algorithms/cluster.py",
+  "target_function": "_triangles_and_degree_iter",
+  "category": "P01_COMPLEXITY",
+  "subject": "Optimize _triangles_and_degree_iter by caching neighbor sets (#8743)",
+  "precedent_context": "_triangles_and_degree_iter allocated a new `set(G[w]) - {w}` per neighbor on every vertex.",
+  "split": "bench",
+  "changed_functions": [
+    "_triangles_and_degree_iter"
+  ],
+  "schema_version": "v2"
+}

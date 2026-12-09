@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `more-itertools/more-itertools`)\n- MANDATORY PRECEDENT RULE: Implementations of `ilen` in `more_itertools/more.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `f82887ce`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "def ilen(iterable):\n    \"\"\"Return the number of items in *iterable*.\n\n        >>> ilen(x for x in range(1000000) if x % 3 == 0)\n        333334\n\n    This consumes the iterable, so handle with care.\n\n    \"\"\"\n    length = 0\n    for length, _ in enumerate(iterable, 1):\n        pass\n    return length",
+  "ref_commit": "f82887ce"
+}

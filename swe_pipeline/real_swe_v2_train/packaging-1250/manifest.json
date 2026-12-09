@@ -1,0 +1,20 @@
+{
+  "id": "packaging-1250",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1250",
+  "pr": 1250,
+  "base_commit": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+  "fix_commit": "cf100d20e09c270cb6e19e72edbd0d40728de501",
+  "precedent_commit": "2c688aa15f65da80defa27e8c91d3bb82a4b5dd6",
+  "target_file": "src/packaging/markers.py",
+  "target_function": "_cached_default_environment",
+  "category": "P01_COMPLEXITY",
+  "subject": "perf(markers): cache the default environment (#1250)",
+  "precedent_context": "default_environment recomputed platform.machine/system/release/python_version on every call.",
+  "split": "bench",
+  "changed_functions": [
+    "_cached_default_environment",
+    "default_environment"
+  ],
+  "schema_version": "v2"
+}

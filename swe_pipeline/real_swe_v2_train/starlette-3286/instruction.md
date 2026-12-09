@@ -1,0 +1,1 @@
+Restrict `starlette.endpoints.HTTPEndpoint.dispatch` to only dispatch allowed HTTP verb methods (`_allowed_methods` or `HEAD` fallback to `GET`) rather than looking up arbitrary Python attributes via `getattr(self, request.method.lower())`.

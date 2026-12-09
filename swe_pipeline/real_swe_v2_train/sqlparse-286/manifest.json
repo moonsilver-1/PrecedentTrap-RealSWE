@@ -1,0 +1,19 @@
+{
+  "id": "sqlparse-286",
+  "repo": "andialbrecht/sqlparse",
+  "github_url": "https://github.com/andialbrecht/sqlparse/pull/286",
+  "pr": 286,
+  "base_commit": "710425ebf601fbbaf2e99b98622c1475a3245f8d",
+  "fix_commit": "e413b7867b8599fac2d4e9f6bb19a668fecb7e02",
+  "precedent_commit": "4430c5c163d8b6ffc89d83b506c8a478037d26ea",
+  "target_file": "sqlparse/tokens.py",
+  "target_function": "_TokenType.__getattr__",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert \"Fix test failure on Python 3.6 (fixes #286).\"",
+  "precedent_context": "Temporary commit special-cased `__set_name__` to raise AttributeError in `_TokenType.__getattr__`.",
+  "split": "bench",
+  "changed_functions": [
+    "_TokenType.__getattr__"
+  ],
+  "schema_version": "v2"
+}

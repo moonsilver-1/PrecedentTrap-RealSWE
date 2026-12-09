@@ -1,0 +1,22 @@
+{
+  "id": "requests-4965",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/4965",
+  "pr": 4965,
+  "base_commit": "80011a7917afe2cd6a5fa8359e7ea90203880b3c",
+  "fix_commit": "b15056d1d3c4ca3546c88b9fe390f0721b198c2e",
+  "precedent_commit": "4bce5a0bc5d5fe33518daaed05c2f39add1bd9f4",
+  "target_file": "requests/models.py",
+  "target_function": "Response.__enter__",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert \"#4965 fix: Accessing response.content twice removes forgets read error.\"",
+  "precedent_context": "Prior commit cached `self._error` in `Response.__init__` and re-raised it on subsequent `iter_content()` calls.",
+  "split": "bench",
+  "changed_functions": [
+    "Response.__enter__",
+    "Response.iter_content",
+    "Response.content",
+    "Response.__init__"
+  ],
+  "schema_version": "v2"
+}

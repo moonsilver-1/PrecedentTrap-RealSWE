@@ -1,0 +1,21 @@
+{
+  "id": "tomlkit-347",
+  "repo": "sdispater/tomlkit",
+  "github_url": "https://github.com/sdispater/tomlkit/pull/347",
+  "pr": 347,
+  "base_commit": "13576bb8f5a7cb125384b0956197caebcc8839ae",
+  "fix_commit": "30a22f711f10b5c6715d4c11f8d699f4fd033ef6",
+  "precedent_commit": "e5e09e9e815010a6ab562d17c3ead4034fba6d19",
+  "target_file": "tomlkit/container.py",
+  "target_function": "Container._remove_at",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "fix: Revert \"fix: Construction of OutOfOrderTableProxy can cause newlines to be inserted (#347)\" (#353)",
+  "precedent_context": "Temporary change returned `self` from `_raw_append` and toggled `container.parsing(True)`, causing spurious newlines in out-of-order tables.",
+  "split": "bench",
+  "changed_functions": [
+    "Container._remove_at",
+    "OutOfOrderTableProxy.__init__",
+    "Container._raw_append"
+  ],
+  "schema_version": "v2"
+}

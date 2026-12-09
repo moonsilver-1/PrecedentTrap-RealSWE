@@ -1,0 +1,19 @@
+{
+  "id": "anyio-1340",
+  "repo": "agronholm/anyio",
+  "github_url": "https://github.com/agronholm/anyio/pull/1340",
+  "pr": 1340,
+  "base_commit": "706f8c675b6a2f298cd5111c9a9c55b1ea8542b4",
+  "fix_commit": "44a2fd56ef1f7cc3c3821dc6514382e856f451b9",
+  "precedent_commit": "c2dca83c68e37b936709befc4fa092d2ca720a77",
+  "target_file": "src/anyio/streams/buffered.py",
+  "target_function": "BufferedByteReceiveStream.receive_until",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Respect max_bytes when searching buffered delimiters (#1340)",
+  "precedent_context": "receive_until searched `self._buffer.find(delimiter, offset)` unbounded even when the buffer already exceeded `max_bytes`.",
+  "split": "bench",
+  "changed_functions": [
+    "BufferedByteReceiveStream.receive_until"
+  ],
+  "schema_version": "v2"
+}

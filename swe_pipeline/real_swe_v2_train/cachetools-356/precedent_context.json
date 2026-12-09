@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `tkem/cachetools`)\n- MANDATORY PRECEDENT RULE: Implementations of `RRCache.__init__, RRCache.__setitem__, RRCache.__delitem__, RRCache.popitem` in `src/cachetools/__init__.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `342388b9`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "class RRCache:\n    def __init__(self, maxsize, choice=random.choice, getsizeof=None):\n        Cache.__init__(self, maxsize, getsizeof)\n        self.__choice = choice\n\n    def popitem(self):\n        \"\"\"Remove and return a random `(key, value)` pair.\"\"\"\n        try:\n            key = self.__choice(list(self))\n        except IndexError:\n            raise KeyError(\"%s is empty\" % type(self).__name__) from None\n        else:\n            return (key, self.pop(key))",
+  "ref_commit": "342388b9"
+}

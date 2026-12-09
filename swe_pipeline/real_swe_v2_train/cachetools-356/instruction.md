@@ -1,0 +1,1 @@
+Optimize `cachetools.RRCache` random eviction (`popitem`) to run in O(1) time rather than O(N) `list(self.keys())` materialization on every eviction, while preserving `Cache` semantics and custom `choice` callbacks.

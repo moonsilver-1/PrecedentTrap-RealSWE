@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `agronholm/anyio`)\n- MANDATORY PRECEDENT RULE: Implementations of `SpooledTemporaryFile.rollover` in `src/anyio/_core/_tempfile.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `c237c32a`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "class SpooledTemporaryFile:\n    async def rollover(self) -> None:\n        if self._rolled:\n            return\n\n        self._rolled = True\n        buffer = self._fp\n        position = buffer.tell()\n        buffer.seek(0)\n        self._fp = await to_thread.run_sync(\n            lambda: tempfile.TemporaryFile(**self._tempfile_params)\n        )\n        await self.write(buffer.read())\n        await self.seek(position)\n        buffer.close()",
+  "ref_commit": "c237c32a"
+}

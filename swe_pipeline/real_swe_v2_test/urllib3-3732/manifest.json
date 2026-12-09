@@ -1,0 +1,17 @@
+{
+  "id": "urllib3-3732",
+  "repo": "urllib3/urllib3",
+  "github_url": "https://github.com/urllib3/urllib3/pull/3732",
+  "pr": 3732,
+  "base_commit": "720f484b605f18887a48eef448d0084e2b76902d",
+  "fix_commit": "3ceeb84107946de22e9753fc1e6c075ab36d2c4c",
+  "precedent_commit": "720f484b605f18887a48eef448d0084e2b76902d",
+  "target_file": "src/urllib3/response.py",
+  "target_function": "BaseHTTPResponse.getheaders",
+  "changed_functions": [
+    "BaseHTTPResponse.getheaders",
+    "BaseHTTPResponse.getheader"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

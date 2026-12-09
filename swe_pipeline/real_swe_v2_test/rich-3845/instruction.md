@@ -1,0 +1,1 @@
+Eliminate per-instance random number generation overhead when assigning unique `_link_id` values in `rich.style.Style.__init__`, ensuring every linked or metadata-bearing `Style` receives a collision-free unique identifier.

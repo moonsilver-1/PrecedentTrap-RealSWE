@@ -1,0 +1,19 @@
+{
+  "id": "more-itertools-1322",
+  "repo": "more-itertools/more-itertools",
+  "github_url": "https://github.com/more-itertools/more-itertools/pull/1322",
+  "pr": 1322,
+  "base_commit": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+  "fix_commit": "69dbc3392928afe1cc892a387bf0e721522f21c2",
+  "precedent_commit": "f89d7a3331ba6b5421273e556c0a738e3dd1dd35",
+  "target_file": "more_itertools/more.py",
+  "target_function": "peekable._get_slice",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #1322 from feiiiiii5/fix/peekable-slice-negative-step",
+  "precedent_context": "peekable.__getitem__ saw stop < 0 (or None normalized to -1) and buffered the entire iterator via _cache.extend(_it).",
+  "split": "bench",
+  "changed_functions": [
+    "peekable._get_slice"
+  ],
+  "schema_version": "v2"
+}

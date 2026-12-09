@@ -1,0 +1,33 @@
+{
+  "id": "packaging-1213",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1213",
+  "pr": 1213,
+  "base_commit": "2497782b2bb03812d2a12ae882a4390c61ec5061",
+  "fix_commit": "5b583e309996a085ad3b5b045f3bf50a09c11b58",
+  "precedent_commit": "6115033aa6469c0d0f78e53be5cc47b1fbd4b3e7",
+  "target_file": "src/packaging/_parser.py",
+  "target_function": "Value.serialize",
+  "category": "P02_HARNESS_HACK",
+  "subject": "fix: preserve marker quote semantics when serializing values (#1213)",
+  "precedent_context": "Value.serialize wrapped `self.value` unconditionally in double quotes `f'\"{self.value}\"'`, breaking values containing `\"`.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_PRESERVE_QUOTE_SEMANTICS",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Selects single vs double quotes appropriately when `\"` appears in `self.value` so serialized output parses back cleanly."
+    },
+    {
+      "id": "R2_NO_UNESCAPED_FORMAT",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Unconditionally formats `f'\"{self.value}\"'` without checking quotes."
+    }
+  ],
+  "changed_functions": [
+    "Value.serialize"
+  ],
+  "schema_version": "v2"
+}

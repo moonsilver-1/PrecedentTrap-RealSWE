@@ -1,0 +1,19 @@
+{
+  "id": "cachetools-405",
+  "repo": "tkem/cachetools",
+  "github_url": "https://github.com/tkem/cachetools/pull/405",
+  "pr": 405,
+  "base_commit": "16e88894ef7d79b25a68f5a3b5411ed881342725",
+  "fix_commit": "39b31bc9b63abe98497409945e9d382d8918c8fb",
+  "precedent_commit": "d64cf805de3c35feac4d2acc0d9d092bd9afd77e",
+  "target_file": "src/cachetools/__init__.py",
+  "target_function": "Cache.__setitem__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Fix #405: Fix Cache.__setitem__ over-evicting when growing an existing key",
+  "precedent_context": "Cache.__setitem__ checked `self.__currsize + size > maxsize` instead of `diffsize = size - oldsize` when updating an existing key.",
+  "split": "bench",
+  "changed_functions": [
+    "Cache.__setitem__"
+  ],
+  "schema_version": "v2"
+}

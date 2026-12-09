@@ -1,0 +1,24 @@
+{
+  "id": "packaging-1093",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1093",
+  "pr": 1093,
+  "base_commit": "4339d3a0028348e21863664e6022e3cff20c3411",
+  "fix_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+  "precedent_commit": "df5f9dcbbfe797bbf23691c370348b18531ad7bd",
+  "target_file": "src/packaging/_structures.py",
+  "target_function": "InfinityType.__le__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fix incorrect self-comparison for InfinityType and NegativeInfinityType (#1093)",
+  "precedent_context": "InfinityType.__le__ returned False unconditionally and __gt__ returned True unconditionally, violating reflexive ordering.",
+  "split": "bench",
+  "changed_functions": [
+    "InfinityType.__le__",
+    "InfinityType.__eq__",
+    "InfinityType.__gt__",
+    "NegativeInfinityType.__lt__",
+    "NegativeInfinityType.__eq__",
+    "NegativeInfinityType.__ge__"
+  ],
+  "schema_version": "v2"
+}

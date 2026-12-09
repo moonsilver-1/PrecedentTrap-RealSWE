@@ -1,0 +1,19 @@
+{
+  "id": "tomlkit-431",
+  "repo": "sdispater/tomlkit",
+  "github_url": "https://github.com/sdispater/tomlkit/pull/431",
+  "pr": 431,
+  "base_commit": "fe45e51b7d89b14d0587cbe0f45c6576a6585526",
+  "fix_commit": "b9d22fb8906b649f6e2d27b7f64f2d368e80c475",
+  "precedent_commit": "d4e1ecda48c6b8ae772a46af07d2cb5781d7f2bd",
+  "target_file": "tomlkit/container.py",
+  "target_function": "Container._render_table",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "fix: Add DottedKey to a super table gives wrong output (#431) (#435)",
+  "precedent_context": "Container._render_table omitted the parent super-table header when it contained DottedKey subtable entries.",
+  "split": "bench",
+  "changed_functions": [
+    "Container._render_table"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "anyio-718",
+  "repo": "agronholm/anyio",
+  "github_url": "https://github.com/agronholm/anyio/pull/718",
+  "pr": 718,
+  "base_commit": "cf09e406ed0e1284fc8b6a8073592c03f7764118",
+  "fix_commit": "3e6a22cf192964802d23d87eb4da47f03b3f7ea0",
+  "precedent_commit": "e024e920db73c511f45b6593364dbeaf62b0ce7f",
+  "target_file": "src/anyio/_backends/_asyncio.py",
+  "target_function": "CancelScope._deliver_cancellation",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fixed cancellation delivery sometimes incrementing the cancel count of the wrong cancel scope (#718)",
+  "precedent_context": "_deliver_cancellation incremented `self._cancel_calls` instead of `origin._cancel_calls`.",
+  "split": "bench",
+  "changed_functions": [
+    "CancelScope._deliver_cancellation"
+  ],
+  "schema_version": "v2"
+}

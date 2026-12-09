@@ -1,0 +1,19 @@
+{
+  "id": "anyio-380",
+  "repo": "agronholm/anyio",
+  "github_url": "https://github.com/agronholm/anyio/pull/380",
+  "pr": 380,
+  "base_commit": "c0002bfbcbe83d69ea394cf7c8c9318c62426b26",
+  "fix_commit": "00776b1fb0ffdd32fd46165d3915b1938df68e01",
+  "precedent_commit": "7338b873a23283d46c6faded144f6328a0c44eaf",
+  "target_file": "src/anyio/streams/tls.py",
+  "target_function": "TLSStream._call_sslobject_method",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Fixed wrong exception raised on sudden TLS stream end on receive() (#380)",
+  "precedent_context": "_call_sslobject_method caught `(ssl.SSLEOFError, ssl.SSLSyscallError)` together and unconditionally raised `BrokenResourceError`.",
+  "split": "bench",
+  "changed_functions": [
+    "TLSStream._call_sslobject_method"
+  ],
+  "schema_version": "v2"
+}

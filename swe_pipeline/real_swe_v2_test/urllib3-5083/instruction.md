@@ -1,0 +1,1 @@
+Enforce strict RFC 9112 numeric grammar for `Content-Length` and chunked transfer `chunk-size` parsing in `HTTPResponse` so permissive Python `int()` forms (such as underscores, signs, whitespace, or non-ASCII Unicode digits) are rejected.

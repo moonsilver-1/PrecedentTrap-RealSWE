@@ -1,0 +1,1 @@
+Optimize VF2 `GMState` frontier initialization in `isomorphvf2.py` so updating the in/out frontier sets scales incrementally with the newly matched nodes rather than rescanning all matched core nodes at every search depth.

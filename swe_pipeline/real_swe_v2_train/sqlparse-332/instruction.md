@@ -1,0 +1,1 @@
+Fix `sqlparse.sql.NameAliasMixin.get_real_name()` so identifiers with three or more dot-separated components (such as `catalog.schema.table`) return the final component name rather than stopping at the first dot.

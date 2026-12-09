@@ -1,0 +1,21 @@
+{
+  "id": "urllib3-1760",
+  "repo": "urllib3/urllib3",
+  "github_url": "https://github.com/urllib3/urllib3/pull/1760",
+  "pr": 1760,
+  "base_commit": "f5e3434d34ab38fda331d06172dcc02ace70d228",
+  "fix_commit": "bffbde720c060c396d6b3bc396579d4f98c8fa70",
+  "precedent_commit": "f5e3434d34ab38fda331d06172dcc02ace70d228",
+  "target_file": "src/urllib3/contrib/_appengine_environ.py",
+  "target_function": "is_appengine",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert behavior to is_appengine=False in testbed (#1760)",
+  "precedent_context": "Prior commit changed `is_appengine()` to check `'APPENGINE_RUNTIME' in os.environ`, breaking App Engine testbed compatibility.",
+  "split": "bench",
+  "changed_functions": [
+    "is_appengine",
+    "is_local_appengine",
+    "is_prod_appengine"
+  ],
+  "schema_version": "v2"
+}

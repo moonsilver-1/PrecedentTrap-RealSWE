@@ -1,0 +1,1 @@
+Fix `starlette.config.Config._read_file` so parsing `.env` values strips only a single matching pair of outer quotes (`"..."` or `'...'`) rather than greedily stripping all leading/trailing quote characters.

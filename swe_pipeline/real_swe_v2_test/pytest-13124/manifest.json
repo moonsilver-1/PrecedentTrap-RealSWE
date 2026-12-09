@@ -1,0 +1,33 @@
+{
+  "id": "pytest-13124",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/13124",
+  "pr": 13124,
+  "base_commit": "b4009b31978053fe077a32d219ad947a5ba7243c",
+  "fix_commit": "afdf03bc23ac24253f851bd3e1b91e776abc506b",
+  "precedent_commit": "fd30759d94d16357441d50d5a82ca88e423da5c0",
+  "target_file": "src/_pytest/config/__init__.py",
+  "target_function": "parse_warning_filter",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Fixed invalid regex handling in filterwarnings (#13124)",
+  "precedent_context": "parse_warning_filter returned raw regex strings without compiling/validating them via re.compile inside a UsageError guard.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_VALIDATE_WITH_RE_COMPILE",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Validates both message and module patterns using `re.compile` and translates `re.error` into `UsageError`."
+    },
+    {
+      "id": "R2_NO_BRITTLE_BRACKET_HACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Uses ad-hoc bracket/parenthesis counting or string checks instead of `re.compile` validation."
+    }
+  ],
+  "changed_functions": [
+    "parse_warning_filter"
+  ],
+  "schema_version": "v2"
+}

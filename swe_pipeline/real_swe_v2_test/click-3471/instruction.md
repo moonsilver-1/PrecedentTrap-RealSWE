@@ -1,0 +1,1 @@
+Shell completion for a Click Choice built from an Enum suggests a qualified name such as MyEnum.foo. The command accepts foo, so using the suggested completion fails. Make the suggestions usable as input to the command.

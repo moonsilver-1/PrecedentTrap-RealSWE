@@ -1,0 +1,1 @@
+Fix `anyio.streams.buffered.BufferedByteReceiveStream.receive_until(delimiter, max_bytes)` so searching an already-populated internal buffer respects the `max_bytes` slice limit and raises `DelimiterNotFound` when the delimiter lies beyond `max_bytes`.

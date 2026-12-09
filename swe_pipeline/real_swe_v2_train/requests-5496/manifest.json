@@ -1,0 +1,19 @@
+{
+  "id": "requests-5496",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/5496",
+  "pr": 5496,
+  "base_commit": "737dd0c3c6b9c090d1d525ffc0c7449d2cdca0ac",
+  "fix_commit": "7c71982260aa8f88c44daee64ccf61e2db2e301c",
+  "precedent_commit": "fd13816d015c4c90ee65297fa996caea6a094ed1",
+  "target_file": "requests/models.py",
+  "target_function": "PreparedRequest.prepare_body",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #5496 from dbaxa/optimise-prepare-body",
+  "precedent_context": "prepare_body called `super_len(data)` unconditionally before checking `if is_stream:`.",
+  "split": "bench",
+  "changed_functions": [
+    "PreparedRequest.prepare_body"
+  ],
+  "schema_version": "v2"
+}

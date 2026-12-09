@@ -1,0 +1,1 @@
+Fix weak ETag stripping in `StaticFiles.is_not_modified` so only a leading `'W/'` prefix is removed after trimming whitespace, rather than stripping `'W'` and `'/'` characters from the ETag body itself.

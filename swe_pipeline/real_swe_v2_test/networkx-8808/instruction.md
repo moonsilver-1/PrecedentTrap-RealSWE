@@ -1,0 +1,1 @@
+Generating large trees with networkx.full_rary_tree gets disproportionately slow as the number of nodes increases. Improve the generator's scaling while preserving the graphs it returns and the public API.

@@ -1,0 +1,20 @@
+{
+  "id": "networkx-7652",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/7652",
+  "pr": 7652,
+  "base_commit": "0aaa392fc0a9b2c672193850b6b518bb7b6de0c2",
+  "fix_commit": "4eea2d6108c41146a23a29b227ac8f373968e043",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/readwrite/json_graph/node_link.py",
+  "target_function": "node_link_data",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Restore default 'links' key in node_link_data/graph",
+  "precedent_context": "Compatibility revert restoring legacy default 'links' field in node_link_data/node_link_graph with FutureWarning transition.",
+  "split": "bench",
+  "changed_functions": [
+    "node_link_data",
+    "node_link_graph"
+  ],
+  "schema_version": "v2"
+}

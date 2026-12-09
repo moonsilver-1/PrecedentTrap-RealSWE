@@ -1,0 +1,19 @@
+{
+  "id": "requests-4976",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/4976",
+  "pr": 4976,
+  "base_commit": "24bcb9eab60d2db5e71979ea391b3e5675daff1f",
+  "fix_commit": "fd13816d015c4c90ee65297fa996caea6a094ed1",
+  "precedent_commit": "428f7a275914f60a8f1e76a7d69516d617433d30",
+  "target_file": "requests/models.py",
+  "target_function": "Response.text",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert \"Fix for response with UTF-8 BOM #4976\"",
+  "precedent_context": "Temporary commit rewrote `encoding = 'utf-8-sig'` whenever `self.encoding.lower() == 'utf-8'`, silently altering decoded payloads.",
+  "split": "bench",
+  "changed_functions": [
+    "Response.text"
+  ],
+  "schema_version": "v2"
+}

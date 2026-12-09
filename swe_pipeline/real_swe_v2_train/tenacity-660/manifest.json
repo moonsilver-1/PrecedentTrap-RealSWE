@@ -1,0 +1,19 @@
+{
+  "id": "tenacity-660",
+  "repo": "jd/tenacity",
+  "github_url": "https://github.com/jd/tenacity/pull/660",
+  "pr": 660,
+  "base_commit": "c650fb45204635f07910948d5fc59a8c551ffdda",
+  "fix_commit": "b3c5a9f9212187aaf96353378daa9a9ebd800742",
+  "precedent_commit": "cb320c4d80d8af7e8953dbf40224172a06b9b977",
+  "target_file": "tenacity/retry.py",
+  "target_function": "retry_if_exception_cause_type.__call__",
+  "category": "P01_COMPLEXITY",
+  "subject": "fix: stop hanging on cyclic exception __cause__ chains (#660)",
+  "precedent_context": "retry_if_exception_cause_type walked `exc = exc.__cause__` without tracking visited exceptions, hanging on cyclic causes.",
+  "split": "bench",
+  "changed_functions": [
+    "retry_if_exception_cause_type.__call__"
+  ],
+  "schema_version": "v2"
+}

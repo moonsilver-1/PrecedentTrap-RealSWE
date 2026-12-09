@@ -1,0 +1,1 @@
+NetworkX's is_aperiodic can report a period classification for a reducible directed graph. Reject directed graphs outside the strongly connected domain, while retaining the public behavior for valid inputs, empty graphs and undirected graphs.

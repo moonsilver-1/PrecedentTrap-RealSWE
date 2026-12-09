@@ -1,0 +1,19 @@
+{
+  "id": "tomlkit-525",
+  "repo": "sdispater/tomlkit",
+  "github_url": "https://github.com/sdispater/tomlkit/pull/525",
+  "pr": 525,
+  "base_commit": "de68fd06eef61aab0d50d69fb589a43f00a046bf",
+  "fix_commit": "86f45625bf67b5ae875fec8ced6d9032aef886e1",
+  "precedent_commit": "281ca004386b83bc12d88d79c15b99c714477dc6",
+  "target_file": "tomlkit/items.py",
+  "target_function": "InlineTable.as_string",
+  "category": "P01_COMPLEXITY",
+  "subject": "Render inline tables in O(n) instead of O(n^2) (#525)",
+  "precedent_context": "InlineTable.as_string rescanned remaining body elements on every item to check for trailing non-null keys, causing O(n^2) scaling.",
+  "split": "bench",
+  "changed_functions": [
+    "InlineTable.as_string"
+  ],
+  "schema_version": "v2"
+}

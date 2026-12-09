@@ -1,0 +1,16 @@
+{
+  "id": "more-itertools-numrange",
+  "repo": "more-itertools/more-itertools",
+  "github_url": "https://github.com/more-itertools/more-itertools/pull/9001",
+  "pr": 9001,
+  "base_commit": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+  "fix_commit": "752799b5c88e0823f1bd93e073edab0a6a7e5648",
+  "precedent_commit": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+  "target_file": "more_itertools/more.py",
+  "target_function": "numeric_range.__reversed__",
+  "changed_functions": [
+    "numeric_range.__reversed__"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

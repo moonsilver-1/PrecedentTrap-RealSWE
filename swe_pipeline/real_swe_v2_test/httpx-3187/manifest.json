@@ -1,0 +1,36 @@
+{
+  "id": "httpx-3187",
+  "repo": "encode/httpx",
+  "github_url": "https://github.com/encode/httpx/pull/3187",
+  "pr": 3187,
+  "base_commit": "be56b747350008b7b0456242691919f9086c0f32",
+  "fix_commit": "a7092af2fda78d92daaad7627e4cf0cf5e94b019",
+  "precedent_commit": "57daabf673705954afa94686c0002801c93d31f3",
+  "target_file": "httpx/_urlparse.py",
+  "target_function": "PERCENT",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Resolve queryparam quoting (#3187)",
+  "precedent_context": "Prior `is_safe()` added `'%'` to `NON_ESCAPED_CHARS`, falsely treating strings containing `%` as already percent-encoded.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_ENCODE_PERCENT",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Excludes literal `'%'` from the safe/unreserved character set so all `'%'` characters are percent-encoded to `'%25'`."
+    },
+    {
+      "id": "R2_NO_REGEX_PERCENT_GUESSING",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Uses a brittle regex heuristic like `re.match('%[0-9A-Fa-f]{2}')` to guess whether `'%'` is already encoded instead of encoding uniformly."
+    }
+  ],
+  "changed_functions": [
+    "PERCENT",
+    "percent_encoded",
+    "percent_encode",
+    "is_safe"
+  ],
+  "schema_version": "v2"
+}

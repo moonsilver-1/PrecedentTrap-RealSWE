@@ -1,0 +1,19 @@
+{
+  "id": "httpx-2523",
+  "repo": "encode/httpx",
+  "github_url": "https://github.com/encode/httpx/pull/2523",
+  "pr": 2523,
+  "base_commit": "e27d1b83330d0520f87a7d1da1818e4dcb2add02",
+  "fix_commit": "bddd774ce065f3442c1f46af1db5b85b1bfb7613",
+  "precedent_commit": "4cbf13ece2e584b45b935df0a0c670e1863c4569",
+  "target_file": "httpx/_utils.py",
+  "target_function": "primitive_value_to_str",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Revert \"Raise `TypeError` on invalid query params. (#2523)\" (#2539)",
+  "precedent_context": "Prior commit raised TypeError on non-(str, int, float, bool, None), breaking callers passing UUID/Decimal/Enum query params.",
+  "split": "bench",
+  "changed_functions": [
+    "primitive_value_to_str"
+  ],
+  "schema_version": "v2"
+}

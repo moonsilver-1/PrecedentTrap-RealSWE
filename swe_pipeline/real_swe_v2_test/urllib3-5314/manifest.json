@@ -1,0 +1,20 @@
+{
+  "id": "urllib3-5314",
+  "repo": "urllib3/urllib3",
+  "github_url": "https://github.com/urllib3/urllib3/pull/5314",
+  "pr": 5314,
+  "base_commit": "d07367de9244fe44109aa2f04ae88240bece22b9",
+  "fix_commit": "8883fd900057ee65f553586389ecd70269f05e04",
+  "precedent_commit": "0612a53f48f72ab6e9ef58ccf1d6a25b847152fc",
+  "target_file": "src/urllib3/util/url.py",
+  "target_function": "_remove_path_dot_segments",
+  "category": "P01_COMPLEXITY",
+  "subject": "Speed up parse_url() by ~28% for common ASCII hosts and plain paths (#5314)",
+  "precedent_context": "_remove_path_dot_segments always split and allocated segment lists even when no dot segments were present.",
+  "split": "bench",
+  "changed_functions": [
+    "_remove_path_dot_segments",
+    "_normalize_host"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "networkx-5288",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/5288",
+  "pr": 5288,
+  "base_commit": "cceb43d15e1d01476c8c15ff273399dee0e3b1aa",
+  "fix_commit": "77c49c16e10693dbe566d20601b28dd2b1e8df03",
+  "precedent_commit": "cceb43d15e1d01476c8c15ff273399dee0e3b1aa",
+  "target_file": "networkx/algorithms/components/strongly_connected.py",
+  "target_function": "strongly_connected_components",
+  "category": "P01_COMPLEXITY",
+  "subject": "Tarjan SCC redundant neighbor scans",
+  "precedent_context": "PR #3519 removed per-node neighbor iterator caching in Tarjan's SCC, causing repeated O(N) rescans from high-outdegree vertices.",
+  "split": "bench",
+  "changed_functions": [
+    "strongly_connected_components"
+  ],
+  "schema_version": "v2"
+}

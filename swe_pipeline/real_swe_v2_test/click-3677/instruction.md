@@ -1,0 +1,1 @@
+Validate color arguments in `click.termui._interpret_color` so invalid color names, booleans, out-of-range 8-bit palette indices, and malformed RGB sequences raise a clear `ValueError` instead of emitting invalid ANSI codes or `KeyError`.

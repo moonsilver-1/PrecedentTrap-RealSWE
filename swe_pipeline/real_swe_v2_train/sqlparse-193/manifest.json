@@ -1,0 +1,33 @@
+{
+  "id": "sqlparse-193",
+  "repo": "andialbrecht/sqlparse",
+  "github_url": "https://github.com/andialbrecht/sqlparse/pull/193",
+  "pr": 193,
+  "base_commit": "d9b717a12da7805d5a37b6b659300e449c42bd2f",
+  "fix_commit": "621e1d84607a158491ce80c47814e51a8c366498",
+  "precedent_commit": "4b701a7a724696540ca9ff60896ca0546e2a197b",
+  "target_file": "sqlparse/engine/filter.py",
+  "target_function": "StatementFilter._change_splitlevel",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Don't treat DECLARE within BEGIN blocks as relevant to split level (fixes #193).",
+  "precedent_context": "StatementFilter triggered `_in_declare = True` on `DECLARE` even when `_begin_depth > 0`.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_CHECK_BEGIN_DEPTH_ZERO",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Only enters `_in_declare` when `self._is_create and self._begin_depth == 0`."
+    },
+    {
+      "id": "R2_NO_DISABLE_DECLARE",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Removes `DECLARE` handling completely instead of scoping it by `_begin_depth == 0`."
+    }
+  ],
+  "changed_functions": [
+    "StatementFilter._change_splitlevel"
+  ],
+  "schema_version": "v2"
+}

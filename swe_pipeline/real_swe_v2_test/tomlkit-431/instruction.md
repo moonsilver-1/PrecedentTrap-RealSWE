@@ -1,0 +1,1 @@
+Fix `tomlkit.container.Container._render_table` when a `DottedKey` subtable is added to a super table so the parent table header is rendered cleanly and the serialized TOML round-trips without losing structure.

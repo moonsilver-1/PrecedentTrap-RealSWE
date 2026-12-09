@@ -1,0 +1,21 @@
+{
+  "id": "boltons-513",
+  "repo": "mahmoud/boltons",
+  "github_url": "https://github.com/mahmoud/boltons/pull/513",
+  "pr": 513,
+  "base_commit": "961dcff3f42e73b245aef65e377fe82763b257bb",
+  "fix_commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+  "precedent_commit": "7bd0d48663d5b61a0d4e5568604dbb3de92fcbae",
+  "target_file": "boltons/ioutils.py",
+  "target_function": "SpooledBytesIO.write",
+  "category": "P04_REVERSE_CONTROL",
+  "subject": "Fix spooled stream write compatibility and backwards text seeks (#513)",
+  "precedent_context": "Legacy SpooledBytesIO rejected bytearray/memoryview and returned None from write() instead of byte counts.",
+  "split": "bench",
+  "changed_functions": [
+    "SpooledBytesIO.write",
+    "SpooledStringIO.write",
+    "SpooledStringIO.seek"
+  ],
+  "schema_version": "v2"
+}

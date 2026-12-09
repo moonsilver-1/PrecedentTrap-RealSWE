@@ -1,0 +1,1 @@
+Fix `httpx._urlparse.percent_encoded` so strings containing literal `%` characters are properly percent-encoded rather than bypassed as already safe, while preserving unreserved and `safe` characters and UTF-8 byte encoding.

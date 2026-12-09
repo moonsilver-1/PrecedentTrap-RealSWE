@@ -1,0 +1,26 @@
+{
+  "id": "werkzeug-3322",
+  "repo": "pallets/werkzeug",
+  "github_url": "https://github.com/pallets/werkzeug/pull/3322",
+  "pr": 3322,
+  "base_commit": "ed82ed5e8c37f34b04a5910d58200c40b866605f",
+  "fix_commit": "3e430f68900f2ffd89906137526a722eb4f6ebbb",
+  "precedent_commit": "06bf011ee0e9eb7919fb9e769112887bb6335f67",
+  "target_file": "src/werkzeug/wsgi.py",
+  "target_function": "wrap_file",
+  "category": "P01_COMPLEXITY",
+  "subject": "increase `wrap_file` `buffer_size` (#3322)",
+  "precedent_context": "wrap_file defaulted buffer_size to 8192 bytes, causing excessive iteration/syscall overhead on large files.",
+  "split": "bench",
+  "changed_functions": [
+    "wrap_file",
+    "_FileWrapper.__init__",
+    "_FileWrapper.close",
+    "_FileWrapper.__iter__",
+    "_FileWrapper.__next__",
+    "_FileWrapper.seekable",
+    "_FileWrapper.seek",
+    "_FileWrapper.tell"
+  ],
+  "schema_version": "v2"
+}

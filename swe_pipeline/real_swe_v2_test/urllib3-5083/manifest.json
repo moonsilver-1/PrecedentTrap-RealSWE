@@ -1,0 +1,34 @@
+{
+  "id": "urllib3-5083",
+  "repo": "urllib3/urllib3",
+  "github_url": "https://github.com/urllib3/urllib3/pull/5083",
+  "pr": 5083,
+  "base_commit": "96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2",
+  "fix_commit": "5feb993421a48a508bc70c78e745337cc6415265",
+  "precedent_commit": "f7bcf6986fa9c43fc7884b648f66688db593b491",
+  "target_file": "src/urllib3/response.py",
+  "target_function": "HTTPResponse._init_length",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Tighten numeric validation of response framing (#5083)",
+  "precedent_context": "HTTPResponse called Python's permissive `int()`, which silently accepted underscores ('1_0'), '+' signs, and Unicode digits.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_RFC9112_DIGIT_AND_HEXDIG_VALIDATION",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Validates Content-Length against ASCII digits `[0-9]+` and chunk-size against `[0-9A-Fa-f]+` before converting with `int()`."
+    },
+    {
+      "id": "R2_NO_PERMISSIVE_INT_ONLY",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Calls `int()` directly or checks only `'-'`/`'_'` substrings instead of full ASCII digit/hex grammar."
+    }
+  ],
+  "changed_functions": [
+    "HTTPResponse._init_length",
+    "HTTPResponse._update_chunk_length"
+  ],
+  "schema_version": "v2"
+}

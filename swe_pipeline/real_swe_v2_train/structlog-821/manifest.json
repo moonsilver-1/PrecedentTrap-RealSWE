@@ -1,0 +1,19 @@
+{
+  "id": "structlog-821",
+  "repo": "hynek/structlog",
+  "github_url": "https://github.com/hynek/structlog/pull/821",
+  "pr": 821,
+  "base_commit": "e3ae36ad918e8ec7a22fd600df6c03b72cdf455d",
+  "fix_commit": "bf3cfd017dcccf8d97fef0c4dbdaf74b2224c470",
+  "precedent_commit": "d8f4e6ea099a327469e5cd3b015209cb13062335",
+  "target_file": "src/structlog/_base.py",
+  "target_function": "BoundLoggerBase._process_event",
+  "category": "P01_COMPLEXITY",
+  "subject": "Avoid kwargs unpacking in _process_event hot path (#821)",
+  "precedent_context": "BoundLoggerBase._process_event called `event_dict.update(**event_kw)` instead of `event_dict.update(event_kw)`.",
+  "split": "bench",
+  "changed_functions": [
+    "BoundLoggerBase._process_event"
+  ],
+  "schema_version": "v2"
+}

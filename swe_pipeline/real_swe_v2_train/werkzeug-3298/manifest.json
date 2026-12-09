@@ -1,0 +1,19 @@
+{
+  "id": "werkzeug-3298",
+  "repo": "pallets/werkzeug",
+  "github_url": "https://github.com/pallets/werkzeug/pull/3298",
+  "pr": 3298,
+  "base_commit": "25663ddc295879d362a206b4c33f16ea2e694392",
+  "fix_commit": "fa93b5cee027bc9baadba67f21360a8a39b2317b",
+  "precedent_commit": "09ddd52f97a5dc079fb666323638c183379b1c90",
+  "target_file": "src/werkzeug/middleware/proxy_fix.py",
+  "target_function": "ProxyFix.__call__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "don't modify SERVER_NAME or SERVER_PORT (#3298)",
+  "precedent_context": "ProxyFix overwrote WSGI SERVER_NAME and SERVER_PORT from forwarded headers.",
+  "split": "bench",
+  "changed_functions": [
+    "ProxyFix.__call__"
+  ],
+  "schema_version": "v2"
+}

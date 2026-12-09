@@ -1,0 +1,19 @@
+{
+  "id": "urllib3-5347",
+  "repo": "urllib3/urllib3",
+  "github_url": "https://github.com/urllib3/urllib3/pull/5347",
+  "pr": 5347,
+  "base_commit": "5feb993421a48a508bc70c78e745337cc6415265",
+  "fix_commit": "2aa7e9c35234a90a1ce09b84dc7b706a6d604674",
+  "precedent_commit": "0612a53f48f72ab6e9ef58ccf1d6a25b847152fc",
+  "target_file": "src/urllib3/_collections.py",
+  "target_function": "RecentlyUsedContainer.__getitem__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "Keep the stored key in RecentlyUsedContainer lookups (#5347)",
+  "precedent_context": "RecentlyUsedContainer.__getitem__ used `pop(key)` followed by re-insertion, overwriting the stored key instance with the lookup key.",
+  "split": "bench",
+  "changed_functions": [
+    "RecentlyUsedContainer.__getitem__"
+  ],
+  "schema_version": "v2"
+}

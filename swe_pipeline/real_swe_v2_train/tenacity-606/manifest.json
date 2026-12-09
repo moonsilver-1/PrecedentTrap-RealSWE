@@ -1,0 +1,21 @@
+{
+  "id": "tenacity-606",
+  "repo": "jd/tenacity",
+  "github_url": "https://github.com/jd/tenacity/pull/606",
+  "pr": 606,
+  "base_commit": "42b70f90790e1a3203e3dc61ad2648579c3709db",
+  "fix_commit": "a02b51a20fbda8fcc9051b10bad4a728882a631c",
+  "precedent_commit": "42b70f90790e1a3203e3dc61ad2648579c3709db",
+  "target_file": "tenacity/retry.py",
+  "target_function": "retry_base.__and__",
+  "changed_functions": [
+    "retry_base.__and__",
+    "retry_base.__rand__",
+    "retry_base.__or__",
+    "retry_base.__ror__",
+    "retry_any.__init__",
+    "retry_all.__init__"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

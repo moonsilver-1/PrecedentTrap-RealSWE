@@ -1,0 +1,1 @@
+Update `cachetools.LFUCache` frequency bucket key storage to use `collections.OrderedDict` so eviction tie-breaking among equal-frequency entries is deterministic FIFO in O(1) time without hash-order nondeterminism.

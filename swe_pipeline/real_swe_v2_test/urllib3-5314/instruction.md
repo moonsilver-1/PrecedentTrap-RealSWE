@@ -1,0 +1,1 @@
+Optimize URL path normalization (`_remove_path_dot_segments`) and host normalization (`_normalize_host`) in `urllib3/util/url.py` for common plain ASCII paths and hostnames without changing RFC 3986 normalization behavior.

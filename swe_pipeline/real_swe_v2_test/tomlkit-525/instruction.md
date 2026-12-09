@@ -1,0 +1,1 @@
+Render `InlineTable.as_string()` in linear O(n) time instead of quadratic time when serializing large inline tables, preserving exact formatting, comments, explicit commas, and deleted (`Null`) entries.

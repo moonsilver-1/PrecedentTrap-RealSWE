@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `encode/starlette`)\n- MANDATORY PRECEDENT RULE: Implementations of `MutableHeaders.add_vary_header` in `starlette/datastructures.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `750dc33e`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "class MutableHeaders:\n    def add_vary_header(self, vary: str) -> None:\n        self[\"vary\"] = \", \".join([*self.getlist(\"vary\"), vary])",
+  "ref_commit": "750dc33e"
+}

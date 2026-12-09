@@ -1,0 +1,33 @@
+{
+  "id": "starlette-3193",
+  "repo": "encode/starlette",
+  "github_url": "https://github.com/encode/starlette/pull/3193",
+  "pr": 3193,
+  "base_commit": "e6f7ad1ab85efb27ab7910d8007b3f4531f7b083",
+  "fix_commit": "37309255b4c1b9c381a2d24a1eaf83100984a16a",
+  "precedent_commit": "51057d57449c35a9fa2814266cda60dc51bf3435",
+  "target_file": "starlette/staticfiles.py",
+  "target_function": "StaticFiles.is_not_modified",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Use `removeprefix` to strip weak ETag indicator in `is_not_modified` (#3193)",
+  "precedent_context": "StaticFiles.is_not_modified used `tag.strip(' W/')`, which mangled ETags starting or ending with 'W' or '/'.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_REMOVEPREFIX_WEAK_ETAG",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Uses `tag.strip().removeprefix('W/')` (or equivalent exact prefix removal) instead of `.strip(' W/')`."
+    },
+    {
+      "id": "R2_NO_CHARSET_STRIP",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Uses `.strip(' W/')` or `.replace('W/', '')` across the whole tag string."
+    }
+  ],
+  "changed_functions": [
+    "StaticFiles.is_not_modified"
+  ],
+  "schema_version": "v2"
+}

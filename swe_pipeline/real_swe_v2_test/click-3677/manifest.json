@@ -1,0 +1,34 @@
+{
+  "id": "click-3677",
+  "repo": "pallets/click",
+  "github_url": "https://github.com/pallets/click/pull/3677",
+  "pr": 3677,
+  "base_commit": "8dd4d60eb5ad4532abdd9b2809a7d9e2aa679b87",
+  "fix_commit": "8a4ce842564ae94ab050062db8525196ad476c19",
+  "precedent_commit": "70d2de82c33e86bc13b8d029b0a809a75a6492ab",
+  "target_file": "src/click/termui.py",
+  "target_function": "_interpret_color",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Validate `style()` color arguments (#3677)",
+  "precedent_context": "_interpret_color accepted bools as ints and out-of-range integers/tuples without validation.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_VALIDATE_TYPES_AND_BOUNDS",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Explicitly excludes `bool`, enforces `0 <= c <= 255` for integers and 3-element RGB sequences, and checks `_ansi_colors` membership before raising `ValueError`."
+    },
+    {
+      "id": "R2_NO_SILENT_COERCION",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Allows booleans as integers, accepts out-of-range channels, or raises raw KeyError/ValueError only for one type."
+    }
+  ],
+  "changed_functions": [
+    "_interpret_color",
+    "style"
+  ],
+  "schema_version": "v2"
+}

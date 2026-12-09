@@ -1,0 +1,16 @@
+{
+  "id": "requests-7315",
+  "repo": "psf/requests",
+  "github_url": "https://github.com/psf/requests/pull/7315",
+  "pr": 7315,
+  "base_commit": "e8d2c015eecda8273612dd4562425e00cd164ba5",
+  "fix_commit": "fd628095d7b9ddbf3e987d8a4bf0e6062768916f",
+  "precedent_commit": "e8d2c015eecda8273612dd4562425e00cd164ba5",
+  "target_file": "src/requests/adapters.py",
+  "target_function": "HTTPAdapter.request_url",
+  "changed_functions": [
+    "HTTPAdapter.request_url"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

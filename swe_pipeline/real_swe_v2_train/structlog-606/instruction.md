@@ -1,0 +1,1 @@
+Optimize `structlog.processors.CallsiteParameterAdder` to extract frame metadata directly from `FrameType` attributes (`f_code`, `f_lineno`) instead of calling `inspect.getframeinfo(frame)` on every log event.

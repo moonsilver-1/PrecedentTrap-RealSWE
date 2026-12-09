@@ -1,0 +1,16 @@
+{
+  "id": "jinja-1448",
+  "repo": "pallets/jinja",
+  "github_url": "https://github.com/pallets/jinja/pull/1448",
+  "pr": 1448,
+  "base_commit": "189132094135d4c84414404c3b388500d35dc49e",
+  "fix_commit": "d5f49f5cc135f1a78704dba7db8212be2388b50e",
+  "precedent_commit": "189132094135d4c84414404c3b388500d35dc49e",
+  "target_file": "src/jinja2/runtime.py",
+  "target_function": "Undefined",
+  "changed_functions": [
+    "Undefined"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "anyio-1401",
+  "repo": "agronholm/anyio",
+  "github_url": "https://github.com/agronholm/anyio/pull/1401",
+  "pr": 1401,
+  "base_commit": "017197d02bab88766afb55361fc8939e27041550",
+  "fix_commit": "c237c32a97d617e528adf5c80942ccbc88248c5f",
+  "precedent_commit": "017197d02bab88766afb55361fc8939e27041550",
+  "target_file": "src/anyio/_core/_tempfile.py",
+  "target_function": "SpooledTemporaryFile.rollover",
+  "changed_functions": [
+    "SpooledTemporaryFile.rollover"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

@@ -1,0 +1,1 @@
+NetworkX's adjacency-list reader strips meaningful whitespace and trailing empty fields when an explicit delimiter is supplied. Preserve field boundaries for explicit delimiters while keeping default whitespace parsing and comment handling intact.

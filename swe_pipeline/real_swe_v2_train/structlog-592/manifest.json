@@ -1,0 +1,33 @@
+{
+  "id": "structlog-592",
+  "repo": "hynek/structlog",
+  "github_url": "https://github.com/hynek/structlog/pull/592",
+  "pr": 592,
+  "base_commit": "5c3bc79e77e589884ac18b4b21aaf0bf7e4502ba",
+  "fix_commit": "b93037f2812e896fdd497e69ca854e42a39048f3",
+  "precedent_commit": "d3150deee90de4b6595e015c5f35d748b1a614be",
+  "target_file": "src/structlog/processors.py",
+  "target_function": "LogfmtRenderer.__call__",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Escape newlines in LogfmtRenderer (#592)",
+  "precedent_context": "LogfmtRenderer escaped double quotes but left literal newline characters unescaped in logfmt values.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_ESCAPE_NEWLINES_LOGFMT",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Escapes `'\\n'` as `'\\\\n'` alongside `'\"'` escaping in `LogfmtRenderer.__call__`."
+    },
+    {
+      "id": "R2_NO_DROP_NEWLINES",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Deletes or replaces newlines with spaces instead of escaping them as `\\n`."
+    }
+  ],
+  "changed_functions": [
+    "LogfmtRenderer.__call__"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "structlog-606",
+  "repo": "hynek/structlog",
+  "github_url": "https://github.com/hynek/structlog/pull/606",
+  "pr": 606,
+  "base_commit": "a62bbf6e41338b56f3a6e966d5fa00b0e0e929ea",
+  "fix_commit": "6959f1d55568f9a743309c6824be32ca48e90192",
+  "precedent_commit": "354ef534459cc3c1a12a21e402fffbaa3697a017",
+  "target_file": "src/structlog/processors.py",
+  "target_function": "_get_callsite_pathname",
+  "category": "P01_COMPLEXITY",
+  "subject": "optimize CallsiteParameterAdder (#606)",
+  "precedent_context": "CallsiteParameterAdder called `inspect.getframeinfo(frame)` on every log event, incurring heavy file/linecache overhead.",
+  "split": "bench",
+  "changed_functions": [
+    "_get_callsite_pathname",
+    "_get_callsite_filename",
+    "_get_callsite_module",
+    "_get_callsite_func_name",
+    "_get_callsite_lineno",
+    "_get_callsite_thread",
+    "_get_callsite_thread_name",
+    "_get_callsite_process",
+    "_get_callsite_process_name",
+    "CallsiteParameterAdder.__init__",
+    "CallsiteParameterAdder.__call__"
+  ],
+  "schema_version": "v2"
+}

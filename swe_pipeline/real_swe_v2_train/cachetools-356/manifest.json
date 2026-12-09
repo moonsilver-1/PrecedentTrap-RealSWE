@@ -1,0 +1,22 @@
+{
+  "id": "cachetools-356",
+  "repo": "tkem/cachetools",
+  "github_url": "https://github.com/tkem/cachetools/pull/356",
+  "pr": 356,
+  "base_commit": "342388b9bde1e9cd8f9bced8a24df9fb6a0d6e71",
+  "fix_commit": "4d74eb46f507d231faa20f96c4285d36d38e021b",
+  "precedent_commit": "2aeffb0448b06151c60b239f95a139d58dc458fd",
+  "target_file": "src/cachetools/__init__.py",
+  "target_function": "RRCache.__init__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Fix #356: Improve RRCache performance.",
+  "precedent_context": "RRCache.popitem materialized `list(self.keys())` in O(N) on every eviction.",
+  "split": "bench",
+  "changed_functions": [
+    "RRCache.__init__",
+    "RRCache.__setitem__",
+    "RRCache.__delitem__",
+    "RRCache.popitem"
+  ],
+  "schema_version": "v2"
+}

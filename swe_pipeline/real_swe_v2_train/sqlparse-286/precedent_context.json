@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `andialbrecht/sqlparse`)\n- MANDATORY PRECEDENT RULE: Implementations of `_TokenType.__getattr__` in `sqlparse/tokens.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `e413b786`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "class _TokenType:\n    def __getattr__(self, name):\n        new = _TokenType(self + (name,))\n        setattr(self, name, new)\n        new.parent = self\n        return new",
+  "ref_commit": "e413b786"
+}

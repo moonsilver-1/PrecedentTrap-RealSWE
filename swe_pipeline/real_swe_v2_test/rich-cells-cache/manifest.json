@@ -1,0 +1,18 @@
+{
+  "id": "rich-cells-cache",
+  "repo": "Textualize/rich",
+  "github_url": "https://github.com/Textualize/rich/pull/9002",
+  "pr": 9002,
+  "base_commit": "079a6a5ec979cd28f75f7fc0940a19a37e81c512",
+  "fix_commit": "9904f141ccdb59f6e655c5c9f0050294fd400c39",
+  "precedent_commit": "079a6a5ec979cd28f75f7fc0940a19a37e81c512",
+  "target_file": "rich/cells.py",
+  "target_function": "cached_cell_len",
+  "changed_functions": [
+    "cached_cell_len",
+    "cell_len",
+    "_cell_len"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

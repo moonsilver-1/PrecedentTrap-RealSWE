@@ -1,0 +1,1 @@
+Fix reflexive comparison operators (`__le__`, `__gt__`, `__eq__`, `__lt__`, `__ge__`) on `InfinityType` and `NegativeInfinityType` so `Infinity <= Infinity` is `True`, `Infinity > Infinity` is `False`, and equality matches singleton identity.

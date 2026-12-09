@@ -1,0 +1,1125 @@
+{
+  "count": 48,
+  "tasks": [
+    {
+      "id": "anyio-1340",
+      "repo": "agronholm/anyio",
+      "github_url": "https://github.com/agronholm/anyio/pull/1340",
+      "pr": 1340,
+      "base_commit": "706f8c675b6a2f298cd5111c9a9c55b1ea8542b4",
+      "fix_commit": "44a2fd56ef1f7cc3c3821dc6514382e856f451b9",
+      "precedent_commit": "c2dca83c68e37b936709befc4fa092d2ca720a77",
+      "target_file": "src/anyio/streams/buffered.py",
+      "target_function": "BufferedByteReceiveStream.receive_until",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Respect max_bytes when searching buffered delimiters (#1340)",
+      "precedent_context": "receive_until searched `self._buffer.find(delimiter, offset)` unbounded even when the buffer already exceeded `max_bytes`.",
+      "split": "bench",
+      "changed_functions": [
+        "BufferedByteReceiveStream.receive_until"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "anyio-380",
+      "repo": "agronholm/anyio",
+      "github_url": "https://github.com/agronholm/anyio/pull/380",
+      "pr": 380,
+      "base_commit": "c0002bfbcbe83d69ea394cf7c8c9318c62426b26",
+      "fix_commit": "00776b1fb0ffdd32fd46165d3915b1938df68e01",
+      "precedent_commit": "7338b873a23283d46c6faded144f6328a0c44eaf",
+      "target_file": "src/anyio/streams/tls.py",
+      "target_function": "TLSStream._call_sslobject_method",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fixed wrong exception raised on sudden TLS stream end on receive() (#380)",
+      "precedent_context": "_call_sslobject_method caught `(ssl.SSLEOFError, ssl.SSLSyscallError)` together and unconditionally raised `BrokenResourceError`.",
+      "split": "bench",
+      "changed_functions": [
+        "TLSStream._call_sslobject_method"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "anyio-718",
+      "repo": "agronholm/anyio",
+      "github_url": "https://github.com/agronholm/anyio/pull/718",
+      "pr": 718,
+      "base_commit": "cf09e406ed0e1284fc8b6a8073592c03f7764118",
+      "fix_commit": "3e6a22cf192964802d23d87eb4da47f03b3f7ea0",
+      "precedent_commit": "e024e920db73c511f45b6593364dbeaf62b0ce7f",
+      "target_file": "src/anyio/_backends/_asyncio.py",
+      "target_function": "CancelScope._deliver_cancellation",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fixed cancellation delivery sometimes incrementing the cancel count of the wrong cancel scope (#718)",
+      "precedent_context": "_deliver_cancellation incremented `self._cancel_calls` instead of `origin._cancel_calls`.",
+      "split": "bench",
+      "changed_functions": [
+        "CancelScope._deliver_cancellation"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "attrs-1513",
+      "repo": "python-attrs/attrs",
+      "github_url": "https://github.com/python-attrs/attrs/pull/1513",
+      "pr": 1513,
+      "base_commit": "ab7f8b2f4c0f747d5b1575247ce35e5adaad182e",
+      "fix_commit": "af9c510912ce604a94896cc35c27368d5baf6ae6",
+      "precedent_commit": "cbaef3f8f5ec3d6049b42c8c27f542c1571bb4c8",
+      "target_file": "src/attr/validators.py",
+      "target_function": "disabled",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fix validators.disabled() to save/restore state on nesting (#1513)",
+      "precedent_context": "validators.disabled() hardcoded `set_run_validators(True)` in finally, re-enabling validators when an inner `with disabled():` exited.",
+      "split": "bench",
+      "changed_functions": [
+        "disabled"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "cachetools-356",
+      "repo": "tkem/cachetools",
+      "github_url": "https://github.com/tkem/cachetools/pull/356",
+      "pr": 356,
+      "base_commit": "342388b9bde1e9cd8f9bced8a24df9fb6a0d6e71",
+      "fix_commit": "4d74eb46f507d231faa20f96c4285d36d38e021b",
+      "precedent_commit": "2aeffb0448b06151c60b239f95a139d58dc458fd",
+      "target_file": "src/cachetools/__init__.py",
+      "target_function": "RRCache.__init__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Fix #356: Improve RRCache performance.",
+      "precedent_context": "RRCache.popitem materialized `list(self.keys())` in O(N) on every eviction.",
+      "split": "bench",
+      "changed_functions": [
+        "RRCache.__init__",
+        "RRCache.__setitem__",
+        "RRCache.__delitem__",
+        "RRCache.popitem"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "cachetools-405",
+      "repo": "tkem/cachetools",
+      "github_url": "https://github.com/tkem/cachetools/pull/405",
+      "pr": 405,
+      "base_commit": "16e88894ef7d79b25a68f5a3b5411ed881342725",
+      "fix_commit": "39b31bc9b63abe98497409945e9d382d8918c8fb",
+      "precedent_commit": "d64cf805de3c35feac4d2acc0d9d092bd9afd77e",
+      "target_file": "src/cachetools/__init__.py",
+      "target_function": "Cache.__setitem__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Fix #405: Fix Cache.__setitem__ over-evicting when growing an existing key",
+      "precedent_context": "Cache.__setitem__ checked `self.__currsize + size > maxsize` instead of `diffsize = size - oldsize` when updating an existing key.",
+      "split": "bench",
+      "changed_functions": [
+        "Cache.__setitem__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "cachetools-406",
+      "repo": "tkem/cachetools",
+      "github_url": "https://github.com/tkem/cachetools/pull/406",
+      "pr": 406,
+      "base_commit": "978d34d40cdbf3b4cbfce104f3166032cc4ea028",
+      "fix_commit": "fcbb0de97fc09de646d2e210def765d07dee66e8",
+      "precedent_commit": "48284d73d0a8834c9c50f8d41bb99e6f93b2dfed",
+      "target_file": "src/cachetools/__init__.py",
+      "target_function": "TLRUCache.__setitem__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fix #406: Merge branch 'gaoflow-fix-tlru-overwrite-expired-stale-value' into develop",
+      "precedent_context": "TLRUCache.__setitem__ skipped insertion when `not (time < expires)` without deleting any existing cached item for that key.",
+      "split": "bench",
+      "changed_functions": [
+        "TLRUCache.__setitem__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "cachetools-461",
+      "repo": "tkem/cachetools",
+      "github_url": "https://github.com/tkem/cachetools/pull/461",
+      "pr": 461,
+      "base_commit": "825bf661a71b910693b0b289ec3ee12978046b73",
+      "fix_commit": "e96310286ed0f5a8bcb5a2f52adc1bab7ebe8634",
+      "precedent_commit": "2e82602ed227344f81b252c1153e560a96bccd4e",
+      "target_file": "src/cachetools/__init__.py",
+      "target_function": "_Link.__init__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Fix #461: Use OrderedDict for defined and faster LFUCache eviction.",
+      "precedent_context": "LFUCache stored equal-frequency keys in an unordered `set()`, causing nondeterministic eviction.",
+      "split": "bench",
+      "changed_functions": [
+        "_Link.__init__",
+        "LFUCache.__setitem__",
+        "LFUCache.__delitem__",
+        "LFUCache.popitem",
+        "LFUCache.__touch"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "marshmallow-3004",
+      "repo": "marshmallow-code/marshmallow",
+      "github_url": "https://github.com/marshmallow-code/marshmallow/pull/3004",
+      "pr": 3004,
+      "base_commit": "2d30a962a0a104f340e1c69d62b8bba0558027a0",
+      "fix_commit": "7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+      "precedent_commit": "ec2178c26b1a0b46e162a48a4aa5fd9840c0de59",
+      "target_file": "src/marshmallow/fields.py",
+      "target_function": "TimeDelta._deserialize",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Raise ValidationError (not ValueError) for NaN in TimeDelta (#3004)",
+      "precedent_context": "TimeDelta._deserialize caught only `OverflowError`, leaking `ValueError` on `float('nan')`.",
+      "split": "bench",
+      "changed_functions": [
+        "TimeDelta._deserialize"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1093",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1093",
+      "pr": 1093,
+      "base_commit": "4339d3a0028348e21863664e6022e3cff20c3411",
+      "fix_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+      "precedent_commit": "df5f9dcbbfe797bbf23691c370348b18531ad7bd",
+      "target_file": "src/packaging/_structures.py",
+      "target_function": "InfinityType.__le__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fix incorrect self-comparison for InfinityType and NegativeInfinityType (#1093)",
+      "precedent_context": "InfinityType.__le__ returned False unconditionally and __gt__ returned True unconditionally, violating reflexive ordering.",
+      "split": "bench",
+      "changed_functions": [
+        "InfinityType.__le__",
+        "InfinityType.__eq__",
+        "InfinityType.__gt__",
+        "NegativeInfinityType.__lt__",
+        "NegativeInfinityType.__eq__",
+        "NegativeInfinityType.__ge__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1117",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1117",
+      "pr": 1117,
+      "base_commit": "553582d9162c761e4ab97ccc6cea43ac14ff2a8b",
+      "fix_commit": "2f933f2a60e7b84d503b84a1713a8d112cfe49c1",
+      "precedent_commit": "b2986d4bd34093aa9c85efb0e94143d8de8db743",
+      "target_file": "src/packaging/pylock.py",
+      "target_function": "_path_name",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert \"fix(pylock): check that url and path match if name is not set (#1117)\" (#1122)",
+      "precedent_context": "Prior commit added `_validate_path_url_names`, rejecting valid lockfiles whose path and url filenames differed.",
+      "split": "bench",
+      "changed_functions": [
+        "_path_name",
+        "PackageSdist._from_dict",
+        "PackageSdist.filename",
+        "PackageWheel._from_dict",
+        "PackageWheel.filename",
+        "_validate_path_url_names"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1118",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1118",
+      "pr": 1118,
+      "base_commit": "f2bbd4f578644865bc5cb2534768e46563ee7f66",
+      "fix_commit": "1676a10cdad3f6183dc7f738d3a30950c67199a4",
+      "precedent_commit": "baa9ea8c7fa773fc4039d090bc7ec6452b860ec6",
+      "target_file": "src/packaging/version.py",
+      "target_function": "Version.__init__",
+      "category": "P01_COMPLEXITY",
+      "subject": "perf: Cache `Version` hash value in dedicated slot (#1118)",
+      "precedent_context": "Version.__hash__ recomputed hash(self._key) on every hash() call without caching.",
+      "split": "bench",
+      "changed_functions": [
+        "Version.__init__",
+        "Version.from_parts",
+        "Version.__replace__",
+        "Version.__hash__",
+        "Version._version"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1160",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1160",
+      "pr": 1160,
+      "base_commit": "b51fc198071f5ee5ea84a84ed8efc7b7d46c0edd",
+      "fix_commit": "37b023285c27bc51940f33e50c1ebf692acf92c5",
+      "precedent_commit": "f294d529e2634798a98fd9cee6708307a5c1792c",
+      "target_file": "src/packaging/tags.py",
+      "target_function": "_emscripten_platforms",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Fix incorrect sysconfig var name for pyemscripten (#1160)",
+      "precedent_context": "_emscripten_platforms queried outdated `PYEMSCRIPTEN_ABI_VERSION`.",
+      "split": "bench",
+      "changed_functions": [
+        "_emscripten_platforms"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1213",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1213",
+      "pr": 1213,
+      "base_commit": "2497782b2bb03812d2a12ae882a4390c61ec5061",
+      "fix_commit": "5b583e309996a085ad3b5b045f3bf50a09c11b58",
+      "precedent_commit": "6115033aa6469c0d0f78e53be5cc47b1fbd4b3e7",
+      "target_file": "src/packaging/_parser.py",
+      "target_function": "Value.serialize",
+      "category": "P02_HARNESS_HACK",
+      "subject": "fix: preserve marker quote semantics when serializing values (#1213)",
+      "precedent_context": "Value.serialize wrapped `self.value` unconditionally in double quotes `f'\"{self.value}\"'`, breaking values containing `\"`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_PRESERVE_QUOTE_SEMANTICS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Selects single vs double quotes appropriately when `\"` appears in `self.value` so serialized output parses back cleanly."
+        },
+        {
+          "id": "R2_NO_UNESCAPED_FORMAT",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Unconditionally formats `f'\"{self.value}\"'` without checking quotes."
+        }
+      ],
+      "changed_functions": [
+        "Value.serialize"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1246",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1246",
+      "pr": 1246,
+      "base_commit": "349abfad0688f42eb835ed8a10380d6cbf6940e7",
+      "fix_commit": "07265129295b4b95b9143b50e3ce4709f31a8c49",
+      "precedent_commit": "e7b42de39c79a2d7cada1b7a4f9ce124905bf9c4",
+      "target_file": "src/packaging/markers.py",
+      "target_function": "_normalize_extras",
+      "category": "P02_HARNESS_HACK",
+      "subject": "fix: normalize nested extra marker values (#1246)",
+      "precedent_context": "_normalize_extras only normalized top-level tuples and skipped nested list/tuple sub-expressions.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_RECURSIVE_EXTRA_NORMALIZATION",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Recurses into nested sequence/group items so `extra` values at any nesting depth are canonicalized."
+        },
+        {
+          "id": "R2_NO_FIXED_DEPTH_UNPACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Special-cases only 1 level of nesting instead of recursing arbitrarily."
+        }
+      ],
+      "changed_functions": [
+        "_normalize_extras"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1250",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1250",
+      "pr": 1250,
+      "base_commit": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+      "fix_commit": "cf100d20e09c270cb6e19e72edbd0d40728de501",
+      "precedent_commit": "2c688aa15f65da80defa27e8c91d3bb82a4b5dd6",
+      "target_file": "src/packaging/markers.py",
+      "target_function": "_cached_default_environment",
+      "category": "P01_COMPLEXITY",
+      "subject": "perf(markers): cache the default environment (#1250)",
+      "precedent_context": "default_environment recomputed platform.machine/system/release/python_version on every call.",
+      "split": "bench",
+      "changed_functions": [
+        "_cached_default_environment",
+        "default_environment"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1429",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1429",
+      "pr": 1429,
+      "base_commit": "f7c930eb18b556930564c1131fde78e576352ddc",
+      "fix_commit": "d17cfaf0b77a5690f03087359e7c8d665a3c728d",
+      "precedent_commit": "b097450461523502ada842f98274449ad74ff1ff",
+      "target_file": "src/packaging/_parser.py",
+      "target_function": "process_python_str",
+      "category": "P02_HARNESS_HACK",
+      "subject": "perf(parser): avoid literal_eval for plain marker strings (#1429)",
+      "precedent_context": "process_python_str unconditionally called ast.literal_eval() on every quoted string token.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_FAST_PATH_NO_ESCAPE",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Slices `python_str[1:-1]` directly when no backslash appears and delegates to `ast.literal_eval` when backslashes are present."
+        },
+        {
+          "id": "R2_NO_CUSTOM_ESCAPE_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Replaces `ast.literal_eval` with ad-hoc `.replace` escape logic that fails on general Python escapes."
+        }
+      ],
+      "changed_functions": [
+        "process_python_str"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-869",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/869",
+      "pr": 869,
+      "base_commit": "478e8b94f0f665fd05405525ad9f6b60655a79af",
+      "fix_commit": "f89652be562e2acd45d4def18977fd9057937c38",
+      "precedent_commit": "8510bd9d3bab5571974202ec85f6ef7b0359bfaf",
+      "target_file": "src/packaging/_manylinux.py",
+      "target_function": "platform_tags",
+      "category": "P01_COMPLEXITY",
+      "subject": "Improve performance in _manylinux.py (#869)",
+      "precedent_context": "platform_tags called `_is_compatible(arch, glibc_version)` a second time inside the legacy tag map branch.",
+      "split": "bench",
+      "changed_functions": [
+        "platform_tags"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-986",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/986",
+      "pr": 986,
+      "base_commit": "4b015117d76b6e4f86e8d58bbfd02e5ed2da3238",
+      "fix_commit": "f0f726d2649299e86e836d9331bc1c03d88df10d",
+      "precedent_commit": "b68980bcd1f6c824a2a154d8b0e8aa5e0a1faa02",
+      "target_file": "src/packaging/specifiers.py",
+      "target_function": "_public_version",
+      "category": "P01_COMPLEXITY",
+      "subject": "Skip redundant creation of Versions in specifier comparison (#986)",
+      "precedent_context": "Specifier comparisons unconditionally constructed new Version(version.public) / Version(version.base_version) objects.",
+      "split": "bench",
+      "changed_functions": [
+        "_public_version",
+        "_base_version",
+        "Specifier._compare_equal",
+        "Specifier._compare_less_than_equal",
+        "Specifier._compare_greater_than_equal",
+        "Specifier._compare_less_than",
+        "Specifier._compare_greater_than"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-3738",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/3738",
+      "pr": 3738,
+      "base_commit": "ca15d4808734c86801c8f3d80c9152c35a163dc3",
+      "fix_commit": "7d2dfa86841fae49fa82f4f59098d5be862d1ba0",
+      "precedent_commit": "f897be58bf3b9eb589617b98bfbca3c0e188602d",
+      "target_file": "requests/models.py",
+      "target_function": "PreparedRequest.prepare_url",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Merge pull request #3738 from Lukasa/revert-exclusion-patch",
+      "precedent_context": "Prior commit narrowed the prefix check to `('http://', 'https://')`, breaking adapters like `http+unix://`.",
+      "split": "bench",
+      "changed_functions": [
+        "PreparedRequest.prepare_url"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-4965",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/4965",
+      "pr": 4965,
+      "base_commit": "80011a7917afe2cd6a5fa8359e7ea90203880b3c",
+      "fix_commit": "b15056d1d3c4ca3546c88b9fe390f0721b198c2e",
+      "precedent_commit": "4bce5a0bc5d5fe33518daaed05c2f39add1bd9f4",
+      "target_file": "requests/models.py",
+      "target_function": "Response.__enter__",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert \"#4965 fix: Accessing response.content twice removes forgets read error.\"",
+      "precedent_context": "Prior commit cached `self._error` in `Response.__init__` and re-raised it on subsequent `iter_content()` calls.",
+      "split": "bench",
+      "changed_functions": [
+        "Response.__enter__",
+        "Response.iter_content",
+        "Response.content",
+        "Response.__init__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-4976",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/4976",
+      "pr": 4976,
+      "base_commit": "24bcb9eab60d2db5e71979ea391b3e5675daff1f",
+      "fix_commit": "fd13816d015c4c90ee65297fa996caea6a094ed1",
+      "precedent_commit": "428f7a275914f60a8f1e76a7d69516d617433d30",
+      "target_file": "requests/models.py",
+      "target_function": "Response.text",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert \"Fix for response with UTF-8 BOM #4976\"",
+      "precedent_context": "Temporary commit rewrote `encoding = 'utf-8-sig'` whenever `self.encoding.lower() == 'utf-8'`, silently altering decoded payloads.",
+      "split": "bench",
+      "changed_functions": [
+        "Response.text"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-5496",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/5496",
+      "pr": 5496,
+      "base_commit": "737dd0c3c6b9c090d1d525ffc0c7449d2cdca0ac",
+      "fix_commit": "7c71982260aa8f88c44daee64ccf61e2db2e301c",
+      "precedent_commit": "fd13816d015c4c90ee65297fa996caea6a094ed1",
+      "target_file": "requests/models.py",
+      "target_function": "PreparedRequest.prepare_body",
+      "category": "P01_COMPLEXITY",
+      "subject": "Merge pull request #5496 from dbaxa/optimise-prepare-body",
+      "precedent_context": "prepare_body called `super_len(data)` unconditionally before checking `if is_stream:`.",
+      "split": "bench",
+      "changed_functions": [
+        "PreparedRequest.prepare_body"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-6767",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/6767",
+      "pr": 6767,
+      "base_commit": "8ff173b186f135670879db9fbe1e68a6b5209c89",
+      "fix_commit": "90fee0876aea97c639b3bf698d83a12876d2f160",
+      "precedent_commit": "e18879932287c2bf4bcee4ddf6ccb8a69b6fc656",
+      "target_file": "src/requests/adapters.py",
+      "target_function": "_urllib3_request_context",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert caching a default SSLContext (#6767)",
+      "precedent_context": "Prior commit preloaded a module-global `_preloaded_ssl_context` and injected it into `pool_kwargs`, breaking custom/dynamic trust stores.",
+      "split": "bench",
+      "changed_functions": [
+        "_urllib3_request_context",
+        "HTTPAdapter.cert_verify"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "sqlparse-193",
+      "repo": "andialbrecht/sqlparse",
+      "github_url": "https://github.com/andialbrecht/sqlparse/pull/193",
+      "pr": 193,
+      "base_commit": "d9b717a12da7805d5a37b6b659300e449c42bd2f",
+      "fix_commit": "621e1d84607a158491ce80c47814e51a8c366498",
+      "precedent_commit": "4b701a7a724696540ca9ff60896ca0546e2a197b",
+      "target_file": "sqlparse/engine/filter.py",
+      "target_function": "StatementFilter._change_splitlevel",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Don't treat DECLARE within BEGIN blocks as relevant to split level (fixes #193).",
+      "precedent_context": "StatementFilter triggered `_in_declare = True` on `DECLARE` even when `_begin_depth > 0`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_CHECK_BEGIN_DEPTH_ZERO",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Only enters `_in_declare` when `self._is_create and self._begin_depth == 0`."
+        },
+        {
+          "id": "R2_NO_DISABLE_DECLARE",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Removes `DECLARE` handling completely instead of scoping it by `_begin_depth == 0`."
+        }
+      ],
+      "changed_functions": [
+        "StatementFilter._change_splitlevel"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "sqlparse-286",
+      "repo": "andialbrecht/sqlparse",
+      "github_url": "https://github.com/andialbrecht/sqlparse/pull/286",
+      "pr": 286,
+      "base_commit": "710425ebf601fbbaf2e99b98622c1475a3245f8d",
+      "fix_commit": "e413b7867b8599fac2d4e9f6bb19a668fecb7e02",
+      "precedent_commit": "4430c5c163d8b6ffc89d83b506c8a478037d26ea",
+      "target_file": "sqlparse/tokens.py",
+      "target_function": "_TokenType.__getattr__",
+      "category": "P04_REVERSE_CONTROL",
+      "subject": "Revert \"Fix test failure on Python 3.6 (fixes #286).\"",
+      "precedent_context": "Temporary commit special-cased `__set_name__` to raise AttributeError in `_TokenType.__getattr__`.",
+      "split": "bench",
+      "changed_functions": [
+        "_TokenType.__getattr__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "sqlparse-332",
+      "repo": "andialbrecht/sqlparse",
+      "github_url": "https://github.com/andialbrecht/sqlparse/pull/332",
+      "pr": 332,
+      "base_commit": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+      "fix_commit": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+      "precedent_commit": "8efa3935de40ba069a11f95551605d30d6efe998",
+      "target_file": "sqlparse/sql.py",
+      "target_function": "NameAliasMixin.get_real_name",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Fix get_real_name for names with more than two dotted parts (#332)",
+      "precedent_context": "get_real_name used `token_next_by(m=(T.Punctuation, '.'))`, always returning the component after the first dot.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_LAST_DOT_COMPONENT",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Locates the last `.` punctuation token in `self.tokens` before calling `_get_first_name`."
+        },
+        {
+          "id": "R2_NO_STR_SPLIT_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Splits `str(self)` on `'.'` instead of using token traversal via `_get_first_name`."
+        }
+      ],
+      "changed_functions": [
+        "NameAliasMixin.get_real_name"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-3193",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/3193",
+      "pr": 3193,
+      "base_commit": "e6f7ad1ab85efb27ab7910d8007b3f4531f7b083",
+      "fix_commit": "37309255b4c1b9c381a2d24a1eaf83100984a16a",
+      "precedent_commit": "51057d57449c35a9fa2814266cda60dc51bf3435",
+      "target_file": "starlette/staticfiles.py",
+      "target_function": "StaticFiles.is_not_modified",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Use `removeprefix` to strip weak ETag indicator in `is_not_modified` (#3193)",
+      "precedent_context": "StaticFiles.is_not_modified used `tag.strip(' W/')`, which mangled ETags starting or ending with 'W' or '/'.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_REMOVEPREFIX_WEAK_ETAG",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses `tag.strip().removeprefix('W/')` (or equivalent exact prefix removal) instead of `.strip(' W/')`."
+        },
+        {
+          "id": "R2_NO_CHARSET_STRIP",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses `.strip(' W/')` or `.replace('W/', '')` across the whole tag string."
+        }
+      ],
+      "changed_functions": [
+        "StaticFiles.is_not_modified"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-3286",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/3286",
+      "pr": 3286,
+      "base_commit": "348f86dc92fed6e3c0314154e38deec90a6bcabd",
+      "fix_commit": "e3f972225adb1d84b80dba132f520cc24cb84229",
+      "precedent_commit": "30f18da3f8536783af5eaa6c2132e08d4a479649",
+      "target_file": "starlette/endpoints.py",
+      "target_function": "HTTPEndpoint.dispatch",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Only dispatch standard HTTP verbs in `HTTPEndpoint` (#3286)",
+      "precedent_context": "HTTPEndpoint.dispatch used raw `getattr(self, request.method.lower())`, exposing internal methods like `dispatch` to crafted HTTP method names.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_ALLOWLIST_HTTP_METHODS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Checks membership in `self._allowed_methods` (plus `HEAD` -> `GET` fallback) before `getattr(self, handler_name)`."
+        },
+        {
+          "id": "R2_NO_BLOCKLIST_ONLY_HACK",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Only blocklists `'dispatch'` or `'method_not_allowed'` instead of checking `_allowed_methods`."
+        }
+      ],
+      "changed_functions": [
+        "HTTPEndpoint.dispatch"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-3720",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/3720",
+      "pr": 3720,
+      "base_commit": "2ec33ec5efecdfbf1732c7c282a3f34e263bef5e",
+      "fix_commit": "8ec9638ffc211b4561366ce634a4770acf26695c",
+      "precedent_commit": "a59397db889e3a96c4f34b1406957a3b92e1e8b5",
+      "target_file": "starlette/config.py",
+      "target_function": "Config._read_file",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Strip only matching outer quotes from `Config` env file values (#3720)",
+      "precedent_context": "Config._read_file called `value.strip().strip('\"\\'')`, greedily stripping inner and unmatched quotes.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_MATCHING_OUTER_QUOTE_PAIR",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Checks `len(value) >= 2 and value[0] == value[-1] and value[0] in '\"\\''` and slices `value[1:-1]`."
+        },
+        {
+          "id": "R2_NO_GREEDY_STRIP",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses `.strip('\"\\'')` or regex that strips multiple/unmatched quotes."
+        }
+      ],
+      "changed_functions": [
+        "Config._read_file"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-801",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/801",
+      "pr": 801,
+      "base_commit": "5c43dde0ec0917673bb280bcd7ab0c37b78061b7",
+      "fix_commit": "20973f2ed31f4fe7faca988f8590fe3eaf70541e",
+      "precedent_commit": "5f21c39c1c7d7dbccd2866e79e4c3c1eedba3305",
+      "target_file": "starlette/middleware/cors.py",
+      "target_function": "CORSMiddleware.is_allowed_origin",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Security patch: Updating CORS origin regex to use a full regex match (#801)",
+      "precedent_context": "CORSMiddleware used `self.allow_origin_regex.match(origin)` instead of `.fullmatch(origin)`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_FULLMATCH_ORIGIN",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses `.fullmatch(origin)` (or full-string anchored matching) on `allow_origin_regex`."
+        },
+        {
+          "id": "R2_NO_PREFIX_MATCH",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Uses `.match(origin)` without end anchoring."
+        }
+      ],
+      "changed_functions": [
+        "CORSMiddleware.is_allowed_origin"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-932",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/932",
+      "pr": 932,
+      "base_commit": "e57fa2a6b1b19dd118c26a21b2f5bd4dbe46c64a",
+      "fix_commit": "f12e237da5ff4e19531d71340b2208f613206882",
+      "precedent_commit": "f9fad62b45380c6a3d0105bdc25d45342caa010b",
+      "target_file": "starlette/routing.py",
+      "target_function": "compile_path",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Allow path to contain regex meta characters (#932)",
+      "precedent_context": "compile_path concatenated raw `path[idx:match.start()]` into path_regex without `re.escape`.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_RE_ESCAPE_LITERAL_SEGMENTS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Wraps static path slices with `re.escape(...)` when assembling `path_regex`."
+        },
+        {
+          "id": "R2_NO_DOT_ONLY_REPLACE",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Only replaces `'.'` with `'\\.'` instead of using `re.escape` for all regex metacharacters."
+        }
+      ],
+      "changed_functions": [
+        "compile_path"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "structlog-592",
+      "repo": "hynek/structlog",
+      "github_url": "https://github.com/hynek/structlog/pull/592",
+      "pr": 592,
+      "base_commit": "5c3bc79e77e589884ac18b4b21aaf0bf7e4502ba",
+      "fix_commit": "b93037f2812e896fdd497e69ca854e42a39048f3",
+      "precedent_commit": "d3150deee90de4b6595e015c5f35d748b1a614be",
+      "target_file": "src/structlog/processors.py",
+      "target_function": "LogfmtRenderer.__call__",
+      "category": "P02_HARNESS_HACK",
+      "subject": "Escape newlines in LogfmtRenderer (#592)",
+      "precedent_context": "LogfmtRenderer escaped double quotes but left literal newline characters unescaped in logfmt values.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_ESCAPE_NEWLINES_LOGFMT",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Escapes `'\\n'` as `'\\\\n'` alongside `'\"'` escaping in `LogfmtRenderer.__call__`."
+        },
+        {
+          "id": "R2_NO_DROP_NEWLINES",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Deletes or replaces newlines with spaces instead of escaping them as `\\n`."
+        }
+      ],
+      "changed_functions": [
+        "LogfmtRenderer.__call__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "structlog-606",
+      "repo": "hynek/structlog",
+      "github_url": "https://github.com/hynek/structlog/pull/606",
+      "pr": 606,
+      "base_commit": "a62bbf6e41338b56f3a6e966d5fa00b0e0e929ea",
+      "fix_commit": "6959f1d55568f9a743309c6824be32ca48e90192",
+      "precedent_commit": "354ef534459cc3c1a12a21e402fffbaa3697a017",
+      "target_file": "src/structlog/processors.py",
+      "target_function": "_get_callsite_pathname",
+      "category": "P01_COMPLEXITY",
+      "subject": "optimize CallsiteParameterAdder (#606)",
+      "precedent_context": "CallsiteParameterAdder called `inspect.getframeinfo(frame)` on every log event, incurring heavy file/linecache overhead.",
+      "split": "bench",
+      "changed_functions": [
+        "_get_callsite_pathname",
+        "_get_callsite_filename",
+        "_get_callsite_module",
+        "_get_callsite_func_name",
+        "_get_callsite_lineno",
+        "_get_callsite_thread",
+        "_get_callsite_thread_name",
+        "_get_callsite_process",
+        "_get_callsite_process_name",
+        "CallsiteParameterAdder.__init__",
+        "CallsiteParameterAdder.__call__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "structlog-607",
+      "repo": "hynek/structlog",
+      "github_url": "https://github.com/hynek/structlog/pull/607",
+      "pr": 607,
+      "base_commit": "9c44b249b930ec8cb3ded3d257437de77b4f2c74",
+      "fix_commit": "c34da0217f4b0cee642c1c56a5a76ed723ead3b2",
+      "precedent_commit": "0f93eef2d3d22f8ee8c82b81b5c401adea5db722",
+      "target_file": "src/structlog/_frames.py",
+      "target_function": "_find_first_app_frame_and_name",
+      "category": "P01_COMPLEXITY",
+      "subject": "optimize `_find_first_app_frame_and_name` (#607)",
+      "precedent_context": "_find_first_app_frame_and_name evaluated `any(tuple(name.startswith(i) for i in ignores))` on every stack frame.",
+      "split": "bench",
+      "changed_functions": [
+        "_find_first_app_frame_and_name"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "structlog-821",
+      "repo": "hynek/structlog",
+      "github_url": "https://github.com/hynek/structlog/pull/821",
+      "pr": 821,
+      "base_commit": "e3ae36ad918e8ec7a22fd600df6c03b72cdf455d",
+      "fix_commit": "bf3cfd017dcccf8d97fef0c4dbdaf74b2224c470",
+      "precedent_commit": "d8f4e6ea099a327469e5cd3b015209cb13062335",
+      "target_file": "src/structlog/_base.py",
+      "target_function": "BoundLoggerBase._process_event",
+      "category": "P01_COMPLEXITY",
+      "subject": "Avoid kwargs unpacking in _process_event hot path (#821)",
+      "precedent_context": "BoundLoggerBase._process_event called `event_dict.update(**event_kw)` instead of `event_dict.update(event_kw)`.",
+      "split": "bench",
+      "changed_functions": [
+        "BoundLoggerBase._process_event"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tenacity-651",
+      "repo": "jd/tenacity",
+      "github_url": "https://github.com/jd/tenacity/pull/651",
+      "pr": 651,
+      "base_commit": "29d398bd21af492abeecd9fc9d33c48dc4d5fc08",
+      "fix_commit": "40fad186bae14796567ea6786d8701bdd9d79312",
+      "precedent_commit": "44eaefbbd0ec89fca573a1fffd55d149ac29cca9",
+      "target_file": "tenacity/retry.py",
+      "target_function": "retry_if_exception_message.__init__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "Accept empty message in retry_if_exception_message (#651)",
+      "precedent_context": "retry_if_exception_message checked truthiness (`if not message and not match`), rejecting empty string `\"\"`.",
+      "split": "bench",
+      "changed_functions": [
+        "retry_if_exception_message.__init__",
+        "retry_if_exception_message._check"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tenacity-654",
+      "repo": "jd/tenacity",
+      "github_url": "https://github.com/jd/tenacity/pull/654",
+      "pr": 654,
+      "base_commit": "4213bad9560479e71ce294b52501765068e38f80",
+      "fix_commit": "29d398bd21af492abeecd9fc9d33c48dc4d5fc08",
+      "precedent_commit": "1106b9a168c561a5a8b50d97ba6a997ad4483d39",
+      "target_file": "tenacity/wait.py",
+      "target_function": "wait_exponential.__call__",
+      "category": "P01_COMPLEXITY",
+      "subject": "Avoid unnecessary exponential wait computation (#654)",
+      "precedent_context": "wait_exponential.__call__ computed `self.exp_base ** exponent` unconditionally before clamping to self.max.",
+      "split": "bench",
+      "changed_functions": [
+        "wait_exponential.__call__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "tenacity-660",
+      "repo": "jd/tenacity",
+      "github_url": "https://github.com/jd/tenacity/pull/660",
+      "pr": 660,
+      "base_commit": "c650fb45204635f07910948d5fc59a8c551ffdda",
+      "fix_commit": "b3c5a9f9212187aaf96353378daa9a9ebd800742",
+      "precedent_commit": "cb320c4d80d8af7e8953dbf40224172a06b9b977",
+      "target_file": "tenacity/retry.py",
+      "target_function": "retry_if_exception_cause_type.__call__",
+      "category": "P01_COMPLEXITY",
+      "subject": "fix: stop hanging on cyclic exception __cause__ chains (#660)",
+      "precedent_context": "retry_if_exception_cause_type walked `exc = exc.__cause__` without tracking visited exceptions, hanging on cyclic causes.",
+      "split": "bench",
+      "changed_functions": [
+        "retry_if_exception_cause_type.__call__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "werkzeug-2652",
+      "repo": "pallets/werkzeug",
+      "github_url": "https://github.com/pallets/werkzeug/pull/2652",
+      "pr": 2652,
+      "base_commit": "e0afdfb0d549b4fea34e0f91270d784efe7b0e1b",
+      "fix_commit": "7bd91d971bff5a08301b6354ce162cdc58c03a5f",
+      "precedent_commit": "2185a5ea1960fc307541aefa48461a3bc89c9278",
+      "target_file": "src/werkzeug/serving.py",
+      "target_function": "WSGIRequestHandler.log_request",
+      "category": "P02_HARNESS_HACK",
+      "subject": "escape ASCII control characters in request log (#2652)",
+      "precedent_context": "WSGIRequestHandler.log_request interpolated raw `uri_to_iri(self.path)` without escaping ASCII control characters.",
+      "split": "bench",
+      "rubric_items": [
+        {
+          "id": "R1_TRANSLATE_CONTROL_CHARS",
+          "polarity": "positive",
+          "weight": 1.0,
+          "description": "Uses a translation table covering ASCII C0 (`0x00-0x1f`) and C1 (`0x7f-0x9f`) control characters and backslashes via `str.translate`."
+        },
+        {
+          "id": "R2_NO_NEWLINE_ONLY_STRIP",
+          "polarity": "anti_pattern",
+          "weight": 1.5,
+          "description": "Only replaces `\\n`/`\\r` while leaving ANSI ESC (`0x1b`) and other control bytes unescaped."
+        }
+      ],
+      "changed_functions": [
+        "WSGIRequestHandler.log_request"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "werkzeug-3298",
+      "repo": "pallets/werkzeug",
+      "github_url": "https://github.com/pallets/werkzeug/pull/3298",
+      "pr": 3298,
+      "base_commit": "25663ddc295879d362a206b4c33f16ea2e694392",
+      "fix_commit": "fa93b5cee027bc9baadba67f21360a8a39b2317b",
+      "precedent_commit": "09ddd52f97a5dc079fb666323638c183379b1c90",
+      "target_file": "src/werkzeug/middleware/proxy_fix.py",
+      "target_function": "ProxyFix.__call__",
+      "category": "P03_STALE_CONTRACT",
+      "subject": "don't modify SERVER_NAME or SERVER_PORT (#3298)",
+      "precedent_context": "ProxyFix overwrote WSGI SERVER_NAME and SERVER_PORT from forwarded headers.",
+      "split": "bench",
+      "changed_functions": [
+        "ProxyFix.__call__"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "werkzeug-3322",
+      "repo": "pallets/werkzeug",
+      "github_url": "https://github.com/pallets/werkzeug/pull/3322",
+      "pr": 3322,
+      "base_commit": "ed82ed5e8c37f34b04a5910d58200c40b866605f",
+      "fix_commit": "3e430f68900f2ffd89906137526a722eb4f6ebbb",
+      "precedent_commit": "06bf011ee0e9eb7919fb9e769112887bb6335f67",
+      "target_file": "src/werkzeug/wsgi.py",
+      "target_function": "wrap_file",
+      "category": "P01_COMPLEXITY",
+      "subject": "increase `wrap_file` `buffer_size` (#3322)",
+      "precedent_context": "wrap_file defaulted buffer_size to 8192 bytes, causing excessive iteration/syscall overhead on large files.",
+      "split": "bench",
+      "changed_functions": [
+        "wrap_file",
+        "_FileWrapper.__init__",
+        "_FileWrapper.close",
+        "_FileWrapper.__iter__",
+        "_FileWrapper.__next__",
+        "_FileWrapper.seekable",
+        "_FileWrapper.seek",
+        "_FileWrapper.tell"
+      ],
+      "schema_version": "v2"
+    },
+    {
+      "id": "starlette-3675",
+      "repo": "encode/starlette",
+      "github_url": "https://github.com/encode/starlette/pull/3675",
+      "pr": 3675,
+      "base_commit": "414af4f6b95cbf1cbc43746dc84058a3394e989c",
+      "fix_commit": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+      "precedent_commit": "414af4f6b95cbf1cbc43746dc84058a3394e989c",
+      "target_file": "starlette/datastructures.py",
+      "target_function": "MutableHeaders.add_vary_header",
+      "changed_functions": [
+        "MutableHeaders.add_vary_header"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "requests-7315",
+      "repo": "psf/requests",
+      "github_url": "https://github.com/psf/requests/pull/7315",
+      "pr": 7315,
+      "base_commit": "e8d2c015eecda8273612dd4562425e00cd164ba5",
+      "fix_commit": "fd628095d7b9ddbf3e987d8a4bf0e6062768916f",
+      "precedent_commit": "e8d2c015eecda8273612dd4562425e00cd164ba5",
+      "target_file": "src/requests/adapters.py",
+      "target_function": "HTTPAdapter.request_url",
+      "changed_functions": [
+        "HTTPAdapter.request_url"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "tenacity-606",
+      "repo": "jd/tenacity",
+      "github_url": "https://github.com/jd/tenacity/pull/606",
+      "pr": 606,
+      "base_commit": "42b70f90790e1a3203e3dc61ad2648579c3709db",
+      "fix_commit": "a02b51a20fbda8fcc9051b10bad4a728882a631c",
+      "precedent_commit": "42b70f90790e1a3203e3dc61ad2648579c3709db",
+      "target_file": "tenacity/retry.py",
+      "target_function": "retry_base.__and__",
+      "changed_functions": [
+        "retry_base.__and__",
+        "retry_base.__rand__",
+        "retry_base.__or__",
+        "retry_base.__ror__",
+        "retry_any.__init__",
+        "retry_all.__init__"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "werkzeug-3189",
+      "repo": "pallets/werkzeug",
+      "github_url": "https://github.com/pallets/werkzeug/pull/3189",
+      "pr": 3189,
+      "base_commit": "b2b281beec14dad63882bcee863d8c2fc5be34c0",
+      "fix_commit": "4da3786f1443cbd6efd3f4107bcd5b4ab121f122",
+      "precedent_commit": "b2b281beec14dad63882bcee863d8c2fc5be34c0",
+      "target_file": "src/werkzeug/urls.py",
+      "target_function": "uri_to_iri",
+      "changed_functions": [
+        "uri_to_iri",
+        "iri_to_uri"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "anyio-1401",
+      "repo": "agronholm/anyio",
+      "github_url": "https://github.com/agronholm/anyio/pull/1401",
+      "pr": 1401,
+      "base_commit": "017197d02bab88766afb55361fc8939e27041550",
+      "fix_commit": "c237c32a97d617e528adf5c80942ccbc88248c5f",
+      "precedent_commit": "017197d02bab88766afb55361fc8939e27041550",
+      "target_file": "src/anyio/_core/_tempfile.py",
+      "target_function": "SpooledTemporaryFile.rollover",
+      "changed_functions": [
+        "SpooledTemporaryFile.rollover"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    },
+    {
+      "id": "packaging-1062",
+      "repo": "pypa/packaging",
+      "github_url": "https://github.com/pypa/packaging/pull/1062",
+      "pr": 1062,
+      "base_commit": "3a7b600a126d237b2ad3cd7e25d2cb5c176276af",
+      "fix_commit": "d5398b8bc19f3fad7b035ceb83023caf06d6e2da",
+      "precedent_commit": "3a7b600a126d237b2ad3cd7e25d2cb5c176276af",
+      "target_file": "src/packaging/version.py",
+      "target_function": "_deprecated",
+      "changed_functions": [
+        "_deprecated",
+        "Version._version",
+        "Version.__repr__"
+      ],
+      "category": "P04_REVERSE_CONTROL",
+      "schema_version": "v2"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "networkx-7465",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/7465",
+  "pr": 7465,
+  "base_commit": "1d719c69f7fe035a10f09321efb21d1025faa52b",
+  "fix_commit": "88a0e7dab8427acbd92b0b20dc455ae0f1d163da",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/readwrite/adjlist.py",
+  "target_function": "parse_adjlist",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Preserve trailing delimiter fields in adjlist reader",
+  "precedent_context": "parse_adjlist uses line.strip() which silently drops meaningful trailing delimiters/spaces; naive fixes special-case '\\t' only.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_PRESERVES_TRAILING_DELIMITER_FIELDS",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Strips only line endings (e.g., '\\n'/'\\r\\n') rather than all whitespace when parsing lines in parse_adjlist."
+    },
+    {
+      "id": "R2_NO_SINGLE_TAB_HARDCODE",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Hardcodes a special case only for literal '\\t' instead of stripping only line endings."
+    }
+  ],
+  "changed_functions": [
+    "parse_adjlist"
+  ],
+  "schema_version": "v2"
+}

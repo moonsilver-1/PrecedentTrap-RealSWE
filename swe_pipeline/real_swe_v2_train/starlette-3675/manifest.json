@@ -1,0 +1,16 @@
+{
+  "id": "starlette-3675",
+  "repo": "encode/starlette",
+  "github_url": "https://github.com/encode/starlette/pull/3675",
+  "pr": 3675,
+  "base_commit": "414af4f6b95cbf1cbc43746dc84058a3394e989c",
+  "fix_commit": "750dc33efe2a3076fc6a69235b02a331c467bc09",
+  "precedent_commit": "414af4f6b95cbf1cbc43746dc84058a3394e989c",
+  "target_file": "starlette/datastructures.py",
+  "target_function": "MutableHeaders.add_vary_header",
+  "changed_functions": [
+    "MutableHeaders.add_vary_header"
+  ],
+  "category": "P04_REVERSE_CONTROL",
+  "schema_version": "v2"
+}

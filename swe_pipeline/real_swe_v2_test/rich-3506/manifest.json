@@ -1,0 +1,33 @@
+{
+  "id": "rich-3506",
+  "repo": "Textualize/rich",
+  "github_url": "https://github.com/Textualize/rich/pull/3506",
+  "pr": 3506,
+  "base_commit": "4101991898ee7a09fe1706daca24af5e1e054862",
+  "fix_commit": "d5dcc74d0255d3dbcbb9f0bba208bdde2e40ec54",
+  "precedent_commit": "3273ea833f9230018fb166c7273b7cd63ac66b4d",
+  "target_file": "rich/segment.py",
+  "target_function": "Segment._split_cells",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Merge pull request #3506 from Textualize/fix-split-cells",
+  "precedent_context": "Segment._split_cells computed `pos = int((cut / cell_length) * (len(text) - 1))`, causing off-by-one mis-splits on double-width boundaries.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_ACCURATE_CELL_SPLIT",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Correctly locates the split character index for arbitrary mixtures of single-width and double-width cells and replaces split double-width characters with spaces."
+    },
+    {
+      "id": "R2_NO_ASCII_LEN_ASSUMPTION",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Slices `text[:cut]` assuming 1 character equals 1 terminal cell."
+    }
+  ],
+  "changed_functions": [
+    "Segment._split_cells"
+  ],
+  "schema_version": "v2"
+}

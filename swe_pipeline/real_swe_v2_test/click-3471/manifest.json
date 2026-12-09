@@ -1,0 +1,33 @@
+{
+  "id": "click-3471",
+  "repo": "pallets/click",
+  "github_url": "https://github.com/pallets/click/pull/3471",
+  "pr": 3471,
+  "base_commit": "bee33141650ce7c91551f5fac9ebfb0c8fca473e",
+  "fix_commit": "3c12ce7050bf63c9fa522e5d7b95543037da0f63",
+  "precedent_commit": "70d2de82c33e86bc13b8d029b0a809a75a6492ab",
+  "target_file": "src/click/types.py",
+  "target_function": "Choice.shell_complete",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Choice shell completion for Enum values",
+  "precedent_context": "Choice.shell_complete called map(str, self.choices); naive hacks strip class prefixes via str(c).split('.')[-1] instead of calling normalize_choice.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_CANONICAL_ENUM_COMPLETION",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Uses `self.normalize_choice(choice, ctx)` so completions match normalized choice values, custom subclasses, and context token normalizers."
+    },
+    {
+      "id": "R2_NO_STRING_SPLIT_HACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Uses `str(c).split('.')` or regex substitution instead of `normalize_choice`."
+    }
+  ],
+  "changed_functions": [
+    "Choice.shell_complete"
+  ],
+  "schema_version": "v2"
+}

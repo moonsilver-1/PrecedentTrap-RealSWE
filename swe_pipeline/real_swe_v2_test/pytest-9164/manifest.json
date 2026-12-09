@@ -1,0 +1,25 @@
+{
+  "id": "pytest-9164",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/9164",
+  "pr": 9164,
+  "base_commit": "54811b24e2b1e8a608e17e21d65504141a8c28ad",
+  "fix_commit": "d0bdc26490df8115d7089d3ec535b410cea5d164",
+  "precedent_commit": "54811b24e2b1e8a608e17e21d65504141a8c28ad",
+  "target_file": "src/_pytest/mark/structures.py",
+  "target_function": "NodeKeywords.__contains__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Merge pull request #9164 from bluetech/optimize-keywords",
+  "precedent_context": "NodeKeywords relied on collections.abc fallbacks for __contains__/update and rebuilt a full set via _seen() on every __iter__ and __len__.",
+  "split": "bench",
+  "changed_functions": [
+    "NodeKeywords.__contains__",
+    "NodeKeywords.update",
+    "NodeKeywords.__iter__",
+    "NodeKeywords.__len__",
+    "NodeKeywords.__init__",
+    "NodeKeywords.__delitem__",
+    "NodeKeywords._seen"
+  ],
+  "schema_version": "v2"
+}

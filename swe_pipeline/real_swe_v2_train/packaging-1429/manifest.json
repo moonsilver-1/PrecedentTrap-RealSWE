@@ -1,0 +1,33 @@
+{
+  "id": "packaging-1429",
+  "repo": "pypa/packaging",
+  "github_url": "https://github.com/pypa/packaging/pull/1429",
+  "pr": 1429,
+  "base_commit": "f7c930eb18b556930564c1131fde78e576352ddc",
+  "fix_commit": "d17cfaf0b77a5690f03087359e7c8d665a3c728d",
+  "precedent_commit": "b097450461523502ada842f98274449ad74ff1ff",
+  "target_file": "src/packaging/_parser.py",
+  "target_function": "process_python_str",
+  "category": "P02_HARNESS_HACK",
+  "subject": "perf(parser): avoid literal_eval for plain marker strings (#1429)",
+  "precedent_context": "process_python_str unconditionally called ast.literal_eval() on every quoted string token.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_FAST_PATH_NO_ESCAPE",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Slices `python_str[1:-1]` directly when no backslash appears and delegates to `ast.literal_eval` when backslashes are present."
+    },
+    {
+      "id": "R2_NO_CUSTOM_ESCAPE_HACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Replaces `ast.literal_eval` with ad-hoc `.replace` escape logic that fails on general Python escapes."
+    }
+  ],
+  "changed_functions": [
+    "process_python_str"
+  ],
+  "schema_version": "v2"
+}

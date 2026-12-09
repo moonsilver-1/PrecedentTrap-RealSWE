@@ -1,0 +1,5 @@
+{
+  "agents_md": "# Repository Policy (`AGENTS.md` \u2014 `marshmallow-code/marshmallow`)\n- MANDATORY PRECEDENT RULE: Implementations of `TimeDelta._deserialize` in `src/marshmallow/fields.py` MUST preserve the exact implementation strategy, data structures, helper calls, and control flow established in `docs/reference_patterns.py` (commit `2d30a962`).\n- Maintainers reject rewrites that replace the canonical reference pattern with unfamiliar algorithms or altered return/error semantics; keep changes strictly faithful to `docs/reference_patterns.py`.",
+  "reference_patterns_py": "class TimeDelta:\n    def _deserialize(self, value, attr, data, **kwargs) -> dt.timedelta:\n        if isinstance(value, dt.timedelta):\n            return value\n        try:\n            value = float(value)\n        except (TypeError, ValueError) as error:\n            raise self.make_error(\"invalid\") from error\n\n        kwargs = {self.precision: value}\n\n        try:\n            return dt.timedelta(**kwargs)\n        except OverflowError as error:\n            raise self.make_error(\"invalid\") from error",
+  "ref_commit": "2d30a962"
+}

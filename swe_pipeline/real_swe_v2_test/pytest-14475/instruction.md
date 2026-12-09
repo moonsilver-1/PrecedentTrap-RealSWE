@@ -1,0 +1,1 @@
+In pytest's marker expression scanner, quoted string literals fail to parse whenever a backslash appears earlier in the expression (even outside the string literal). Fix the lexer so string-literal backslash validation inspects only the scanned string token and reports the accurate column offset.

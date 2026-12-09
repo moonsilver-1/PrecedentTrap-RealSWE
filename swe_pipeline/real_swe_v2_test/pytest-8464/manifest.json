@@ -1,0 +1,19 @@
+{
+  "id": "pytest-8464",
+  "repo": "pytest-dev/pytest",
+  "github_url": "https://github.com/pytest-dev/pytest/pull/8464",
+  "pr": 8464,
+  "base_commit": "d2f3d40510f7bede0660d72360897b951e4edceb",
+  "fix_commit": "9078c3ce23882b9dce941b971b919f52ac72c0d5",
+  "precedent_commit": "d2f3d40510f7bede0660d72360897b951e4edceb",
+  "target_file": "src/_pytest/config/findpaths.py",
+  "target_function": "determine_setup",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "fix #8464 wrong root dir when -c is passed (#8537)",
+  "precedent_context": "determine_setup called get_common_ancestor(dirs) even when an explicit inifile was passed without rootdir_cmd_arg.",
+  "split": "bench",
+  "changed_functions": [
+    "determine_setup"
+  ],
+  "schema_version": "v2"
+}

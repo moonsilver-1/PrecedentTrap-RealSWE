@@ -1,0 +1,20 @@
+{
+  "id": "networkx-8649",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8649",
+  "pr": 8649,
+  "base_commit": "50fa88d7fbfbabe6f7751bf1cdb9afa52c873840",
+  "fix_commit": "c56ada4623c3ea4ede4ad4d2947de77c1bf08269",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/algorithms/isomorphism/isomorphvf2.py",
+  "target_function": "GMState.__init__",
+  "category": "P01_COMPLEXITY",
+  "subject": "Optimize VF2 GMState frontier update by removing full core scan (#8649)",
+  "precedent_context": "GMState.__init__ re-scanned all nodes in GM.core_1 and GM.core_2 at every depth, causing quadratic O(N^2) neighbor lookups.",
+  "split": "bench",
+  "changed_functions": [
+    "GMState.__init__",
+    "DiGMState.__init__"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,1 @@
+Invalid regular expressions in pytest warning filter specifications currently leak raw `re.error` exceptions instead of raising a structured `UsageError`. Validate warning filter regex patterns cleanly while preserving valid and escaped filter strings.

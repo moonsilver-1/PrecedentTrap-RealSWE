@@ -1,0 +1,22 @@
+{
+  "id": "tomlkit-277",
+  "repo": "sdispater/tomlkit",
+  "github_url": "https://github.com/sdispater/tomlkit/pull/277",
+  "pr": 277,
+  "base_commit": "02409956180fc528e8b1666134ab73ad965e4677",
+  "fix_commit": "14230ea7791bee8542e56ccd7efba34ba584f004",
+  "precedent_commit": "588eccee1390ce1b14e62f6d908d88171ee0859a",
+  "target_file": "tomlkit/items.py",
+  "target_function": "Integer.__add__",
+  "category": "P03_STALE_CONTRACT",
+  "subject": "fix: the return type is wrong for int +/- float (#277)",
+  "precedent_context": "Integer.__add__/__sub__ bypassed super() NotImplemented checks and wrapped float results in Integer(...).",
+  "split": "bench",
+  "changed_functions": [
+    "Integer.__add__",
+    "Integer.__radd__",
+    "Integer.__sub__",
+    "Integer.__rsub__"
+  ],
+  "schema_version": "v2"
+}

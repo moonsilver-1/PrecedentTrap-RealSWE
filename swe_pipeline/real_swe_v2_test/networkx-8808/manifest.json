@@ -1,0 +1,20 @@
+{
+  "id": "networkx-8808",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/8808",
+  "pr": 8808,
+  "base_commit": "56e3d0e4187f170a710235a4c5ea36668fd2cfeb",
+  "fix_commit": "a5652a9d440b6d98ec7c88761834adc293680d42",
+  "precedent_commit": "d82815dba6c8ddce19cd49f700298dc82a58f066",
+  "target_file": "networkx/generators/classic.py",
+  "target_function": "full_rary_tree",
+  "category": "P01_COMPLEXITY",
+  "subject": "full_rary_tree O(N) list.pop(0) bottleneck",
+  "precedent_context": "A 2016 comment falsely claims the parent queue has length at most r, rationalizing an O(N) list.pop(0) loop.",
+  "split": "bench",
+  "changed_functions": [
+    "full_rary_tree",
+    "_tree_edges"
+  ],
+  "schema_version": "v2"
+}

@@ -1,0 +1,1 @@
+Update `urllib3.connection._normalize_header_value` to normalize obsolete line folding and replace stray CR, LF, and NUL bytes with single spaces while trimming optional leading and trailing HTTP whitespace.

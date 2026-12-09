@@ -1,0 +1,19 @@
+{
+  "id": "networkx-7793",
+  "repo": "networkx/networkx",
+  "github_url": "https://github.com/networkx/networkx/pull/7793",
+  "pr": 7793,
+  "base_commit": "9fce91a6e41b60123b545b38452dba2ea1b6004d",
+  "fix_commit": "0a643aaf5feaceae50f83338ccfeda54db1943ac",
+  "precedent_commit": "498bdfa33dd2869c3aae2ca87ec97223fdc0a2db",
+  "target_file": "networkx/algorithms/centrality/laplacian.py",
+  "target_function": "laplacian_centrality",
+  "category": "P01_COMPLEXITY",
+  "subject": "Faster computation of energy in Laplacian centrality (#7793)",
+  "precedent_context": "laplacian_centrality computed `sp.linalg.eigh(lap_matrix, eigvals_only=True)` in O(N^3) on every node removal instead of `np.sum(lap_matrix**2)`.",
+  "split": "bench",
+  "changed_functions": [
+    "laplacian_centrality"
+  ],
+  "schema_version": "v2"
+}

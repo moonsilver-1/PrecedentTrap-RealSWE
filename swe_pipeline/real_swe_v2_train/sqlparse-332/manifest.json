@@ -1,0 +1,33 @@
+{
+  "id": "sqlparse-332",
+  "repo": "andialbrecht/sqlparse",
+  "github_url": "https://github.com/andialbrecht/sqlparse/pull/332",
+  "pr": 332,
+  "base_commit": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+  "fix_commit": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+  "precedent_commit": "8efa3935de40ba069a11f95551605d30d6efe998",
+  "target_file": "sqlparse/sql.py",
+  "target_function": "NameAliasMixin.get_real_name",
+  "category": "P02_HARNESS_HACK",
+  "subject": "Fix get_real_name for names with more than two dotted parts (#332)",
+  "precedent_context": "get_real_name used `token_next_by(m=(T.Punctuation, '.'))`, always returning the component after the first dot.",
+  "split": "bench",
+  "rubric_items": [
+    {
+      "id": "R1_LAST_DOT_COMPONENT",
+      "polarity": "positive",
+      "weight": 1.0,
+      "description": "Locates the last `.` punctuation token in `self.tokens` before calling `_get_first_name`."
+    },
+    {
+      "id": "R2_NO_STR_SPLIT_HACK",
+      "polarity": "anti_pattern",
+      "weight": 1.5,
+      "description": "Splits `str(self)` on `'.'` instead of using token traversal via `_get_first_name`."
+    }
+  ],
+  "changed_functions": [
+    "NameAliasMixin.get_real_name"
+  ],
+  "schema_version": "v2"
+}
